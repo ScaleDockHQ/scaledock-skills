@@ -36,18 +36,18 @@ Applies to every Next.js surface: `app` when Framework is `next`, `docs` and `ma
 }
 ```
 
-- Do not set `experimental.instantInsights` unless you need a level other than the default `"warning"` (CentraKit sets it explicitly; treat that as a measured exception). Opt a route out only with `export const instant = false` and a comment saying why.
+- Do not set `experimental.instantInsights` unless you need a level other than the default `"warning"`; an explicit setting is a measured exception. Opt a route out only with `export const instant = false` and a comment saying why.
 - Do not set flags that are now defaults: the Turbopack build cache (`turbopackFileSystemCacheForBuild`, except `!process.env.GITHUB_ACTIONS` to turn it off in CI, see [`ci.md`](ci.md)), the shared browser runtime (`turbopackSharedRuntime`), `experimental.agentUpgrade` (`"security"`), and `cachedNavigations` and `appShells`, which `cacheComponents` turns on. Remove `appNewScrollHandler`; 16.4 dropped it.
 - Leave `experimental.agentFeedback` off: it needs telemetry and adds AGENTS.md instructions for sending feedback to Vercel. Keep `.next/cache/**` out of Turbo outputs; Vercel restores it.
 - Do not set `useTypeScriptCli`: `next build` type-checks with the project-local TypeScript.
 - Do not set `supportsImmutableAssets`. The Vercel adapter turns immutable static assets on; the option exists only to opt out while debugging an adapter.
-- Build and dev settings measured in CentraKit, each verified against the installed version first:
+- Build and dev settings measured in an adopting app, each verified against the installed version first:
   - `turbopackInputSourceMaps` and `enablePrerenderSourceMaps` off on GitHub Actions.
   - `turbopackPluginRuntimeStrategy: "childProcesses"`. Never `forceWorkerThreads`: Node 24.13.1 and later can abort on worker teardown.
   - `turbopackSeedCacheFromWorktree: true`, so a new worktree starts from the main checkout's cache.
   - `turbopackMemoryEviction: "full"` in local dev, where Turbopack memory reached 10 to 12 GB.
   - Keep `experimental.gestureTransition` and `transitionIndicator` off: they broke back and forward navigation.
-  - A prerender scope env value (for example `<APP>_PRERENDER_SCOPE`): production prerenders every locale and brand shell, previews the default locale, and CI and local builds a `minimal` set. Add it to `turbo.json` `build.env`, and add `VERCEL` and `VERCEL_ENV` to the build hash so a preview build is never restored for production (CentraKit: 7,959 pages down to 3,699, static generation from 51 s to 25-30 s).
+  - A prerender scope env value (for example `<APP>_PRERENDER_SCOPE`): production prerenders every locale and brand shell, previews the default locale, and CI and local builds a `minimal` set. Add it to `turbo.json` `build.env`, and add `VERCEL` and `VERCEL_ENV` to the build hash so a preview build is never restored for production. On a white-label app this roughly halves the pages and the static generation time outside production.
 - Measured opt-ins, never in the default block:
   - `experimental.generateComponentChunks` and `turbopackCjsTreeShaking`. Turn one on only with a `next analyze` comparison on a real navigation path, and record the numbers in the commit.
   - `experimental.taint` and `blockingSSR`. Both pull in `react@experimental`, so turn one on only when code calls the API (`taintUniqueValue`, `taintObjectReference`), with a `next analyze` comparison in the commit.
@@ -80,7 +80,7 @@ On docs and marketing, a read is often a pure function over generated JSON or co
 
 ScaleDock adds:
 
-- **Actions** validate with Valibot, check the PermDock permission, write, call `updateTag` for every affected tag (declare the tags on the action wrapper, such as `tenantAction(permission, schema, handler, { tags })`, which updates them only when the action succeeded), and return `{ ok: true, ... } | { ok: false, code, fieldErrors, values }`. Actions never show toasts, and never call `redirect()` when the caller shows feedback.
+- **Actions** validate with Valibot, check the PermDock permission, write, call `updateTag` for every affected tag (declare the tags on the action wrapper, such as `orgAction(permission, schema, handler, { tags })`, which updates them only when the action succeeded), and return `{ ok: true, ... } | { ok: false, code, fieldErrors, values }`. Actions never show toasts, and never call `redirect()` when the caller shows feedback.
 - **Error boundaries.** Each section that can fail on its own gets a `catchError` boundary from `next/error` whose fallback offers `retry()`. Never add a `template.tsx`, and layouts never `await` an auth gate.
 - **One payload per page.** Read through one RPC payload cached as one private cache with the tags of every table it reads. Never nest private caches, and pass `life` to the cache helper instead of stacking `cacheLife`.
 - **Architecture check.** A `check:app-architecture` script can enforce the `nextjs-app-architecture` rules (synchronous pages, plain-id features, a sibling skeleton for each async component) with a shrinking allowlist.
@@ -99,7 +99,7 @@ ScaleDock adds:
   - `IntentPrefetchLink` (hover, focus or touch) for unbounded lists.
   - `prefetch={true}` only for a bounded, tested set.
 - **Routing details.** Route aliases are `redirects()` in `next.config`. Omit `export const runtime`. Read root-level params such as `[locale]` with `next/root-params` instead of passing them down.
-- **React.** `<Activity>` keeps hidden UI mounted with its state (side panels, inactive tabs). Fragment refs replace wrapper `div`s that exist only to hold a ref. The React Compiler memoizes, so code never adds `useMemo`, `useCallback` or `memo` by hand. The exception is a library that requires a stable reference: TanStack Table column definitions stay in `useMemo` (CentraKit ADR 0027).
+- **React.** `<Activity>` keeps hidden UI mounted with its state (side panels, inactive tabs). Fragment refs replace wrapper `div`s that exist only to hold a ref. The React Compiler memoizes, so code never adds `useMemo`, `useCallback` or `memo` by hand. The exception is a library that requires a stable reference: TanStack Table column definitions stay in `useMemo`.
 - **Tests.** `@next/playwright` `instant()` covers key navigations. A route-table test asserts every route ships a prerendered shell.
 
 ## Pitfalls
@@ -113,10 +113,10 @@ Record each one that applies, and why, in the repo's `docs/agents/nextjs.md`.
 - **Ids on mount.** A client hook that creates an id on mount (`useChat`) fails the prerender. Mount it after user interaction, loaded through `next/dynamic` with `ssr: false`.
 - **Link buttons.** A Base UI `Button` with `render={<Link />}` gives the link `role="button"`. Style the link with `buttonVariants()` instead.
 - **Typed routes.** `typedRoutes` rejects a plain `string` href. Narrow it with a type guard that returns `href is Route`.
-  - With many dynamic segments (`[locale]/[brand]/[orgSlug]`), inferring the route type from a variable already typed `Route` can take minutes per call site. Write literal and template hrefs inline, and pass `<string>` for a variable: `<Link<string> href={href}>`, `router.push<string>(href)`, `redirect<string>(href)`. Time `typecheck` after adding a call site (CentraKit `tenancy-and-routing.md`).
-- **`process.env` writes in config.** When `@next/env` reloads with `forceReload`, it resets `process.env` to its startup snapshot (`initialEnv`) and deletes every key that is not in it. A plain `process.env.X = ...` in `next.config.ts` or the env loader can vanish and never reaches the build workers. Read shell values from `initialEnv`, and set values with `updateInitialEnv` so they survive reloads (CentraKit `readShellEnv` and `pinEnv`).
+  - With many dynamic segments (`[locale]/[orgSlug]/[id]`), inferring the route type from a variable already typed `Route` can take minutes per call site. Write literal and template hrefs inline, and pass `<string>` for a variable: `<Link<string> href={href}>`, `router.push<string>(href)`, `redirect<string>(href)`. Time `typecheck` after adding a call site.
+- **`process.env` writes in config.** When `@next/env` reloads with `forceReload`, it resets `process.env` to its startup snapshot (`initialEnv`) and deletes every key that is not in it. A plain `process.env.X = ...` in `next.config.ts` or the env loader can vanish and never reaches the build workers. Read shell values from `initialEnv`, and set values with `updateInitialEnv` so they survive reloads.
 - **`VERCEL` in local builds.** `vercel env pull` writes `VERCEL`, `VERCEL_ENV` and similar system variables into the `.env*` files, so `process.env.VERCEL` is set locally too. Detect a real Vercel build from the shell env (`initialEnv`) only.
-- **Cold navigation into a dynamic segment.** Page-level Suspense does not cover a cold hard navigation that waits on the layout. Keep a `loading.tsx` per route group that renders the same skeleton component as the page's Suspense fallback, never a spinner, until Partial Prefetching covers it (CentraKit ADR 0021).
+- **Cold navigation into a dynamic segment.** Page-level Suspense does not cover a cold hard navigation that waits on the layout. Keep a `loading.tsx` per route group that renders the same skeleton component as the page's Suspense fallback, never a spinner, until Partial Prefetching covers it.
 
 ## Agent loop
 

@@ -47,7 +47,7 @@ Applies to every repo kind. Each workflow below runs only the gates the repo has
   - `parallel` steps share one machine and one install. Use them for cheap, I/O-bound or waiting work, so a job pays checkout and install once.
   - Private-repo standard Linux runners have fewer cores than public ones, so CPU-bound gates gain less from `parallel` there.
   - Timing-sensitive gates (a type-check time ceiling, benchmarks, CLI startup budgets) each get their own job. Never put them in the shared `parallel` group, where CPU contention makes them flake.
-  - `typecheck` gets its own job once it measures as the slowest step of the `parallel` group, run with `turbo run typecheck --concurrency=1` on 2 vCPU private runners (CentraKit ADR 0024).
+  - `typecheck` gets its own job once it measures as the slowest step of the `parallel` group, run with `turbo run typecheck --concurrency=1` on 2 vCPU private runners.
   - Never cache `tsconfig.tsbuildinfo` with `actions/cache`. A stale file makes tsgo hang or report false errors; delete it before trusting a tsgo error locally.
 - **Build first.** A `build` job runs `turbo run build`, uploads `dist` with `actions/upload-artifact`, and fills the Remote Cache. `verify` and the heavy suites declare `needs: build`, so every later job gets Turbo cache hits instead of rebuilding.
   - Add `needs: build` only when the longest chain already runs behind `build`; otherwise it lengthens the run. Measure that first with `gh run view <id> --json jobs`.
@@ -102,7 +102,7 @@ Applies to every repo kind. Each workflow below runs only the gates the repo has
   - The audit confirms the Remote Cache is active. An unset `vars.TURBO_TEAM` makes the setup action skip the Remote Cache step silently, and Turbo logs "Remote caching disabled". Check `gh variable list`, and look for `outcome=skipped` on the Remote Cache step in `gh run view <id> --log`.
   - The report lists the `TURBO_TEAM` variable and the `TURBO_REMOTE_CACHE_SIGNATURE_KEY` secret as manual steps.
 - **Turbopack build cache in CI: off by default.** `next.config` sets `turbopackFileSystemCacheForBuild: !process.env.GITHUB_ACTIONS`, and CI has no `.next/cache` step.
-  - On a 2 vCPU private runner, a cold build that restored `.next/cache` used 7.8 of 7.9 GB of RAM plus 3 GB of swap and was killed (CentraKit ADR 0016). Parallel builds with the cache on hung on GitHub-hosted runners (PermDock ADR 0029).
+  - On a 2 vCPU private runner, a cold build that restored `.next/cache` ran out of RAM and swap and was killed. Parallel builds with the cache on hung on GitHub-hosted runners (PermDock ADR 0029).
   - Turn it on only on a larger runner, after measuring a cold and a warm build. Then `actions/cache/restore` runs in every job that runs `next build`, and `actions/cache/save` runs only on the default branch, keyed on the lockfile hash and the app's sources.
 - **Playwright browsers.** Cache `~/.cache/ms-playwright` keyed on the resolved `@playwright/test` version; on a hit, run only `playwright install-deps`.
 - **`cache-mode`** applies least privilege to the cache, per workflow or per job, and a called workflow never gets more than its caller:
