@@ -39,7 +39,7 @@ Record it for every product with an `app` surface and a database. Measure the si
 
 Also record the app region and the database region, so a later reader can tell distance from fan-out.
 
-Measure cold loads separately, and keep compile time and file-watcher pauses out of the warm numbers. Keep test caches and other generated folders outside the dev server's watched tree, or have the dev server ignore them. In CentraKit the first local load spent 10 s compiling, and a test cache inside the watched tree made Turbopack pause until the filesystem settled, so the early local numbers measured the tooling rather than the page.
+Measure cold loads separately, and keep compile time and file-watcher pauses out of the warm numbers. Keep test caches and other generated folders outside the dev server's watched tree, or have the dev server ignore them. A first local load that is mostly compile time, or a test cache inside the watched tree that makes Turbopack pause until the filesystem settles, measures the tooling rather than the page.
 
 ### Authenticated page budgets
 
@@ -54,18 +54,18 @@ A budget changes only under the rule above: raise it in the same commit with the
 
 ## Authenticated request cost
 
-Applies to every product with an `app` surface and a database. A fast database does not make a fast page when every island repeats the same work. In CentraKit, Postgres spent about 46 ms per dashboard render, yet one warm render made about 66 Data API requests and 12 permission version RPC calls, its server render took 780 to 850 ms, and the page stayed busy for 2.5 s before it went idle. The [budgets](#authenticated-page-budgets) above are the pass line for these rules.
+Applies to every product with an `app` surface and a database. A fast database does not make a fast page when every island repeats the same work. A dashboard can spend only tens of milliseconds in Postgres per render and still make dozens of Data API requests and repeated permission version RPC calls, with a server render and a time to idle measured in seconds rather than milliseconds. The [budgets](#authenticated-page-budgets) above are the pass line for these rules.
 
 - **One session verification per request.** The proxy, the page and every island share one verified result.
   - A `use cache` boundary never repeats the cookie session read, the JWT verification or the claims setup. Inside a private cache scope, auth comes from a snapshot that the library keeps per request, or from serializable arguments such as the organization ID and slug.
   - `React.cache` runs in its own isolated scope inside each `use cache` boundary, so a per-request memo built on it starts empty there. Values reach a cache scope only as arguments. A `"use cache: private"` function is the other way to share: matching calls to it within one request reuse one result.
-  - In CentraKit every `"use cache: private"` island called the request context factory again, repeating the session read, the JWT verification and the PermDock claims setup, and the proxy's verification was repeated by every island as well.
-- **At most one permission version read per request.** Every cache scope that checks permissions reads through a version cache that lives for the whole request or longer, never one per instance. PermDock's claims-first freshness and PostgREST sources memoized per instance, and each cache scope built a new instance, so each scope called the version RPC again: 12 calls on one dashboard render.
-- **One read per list per page.** Islands that need the same data await one shared cached loader and pick the fields they need. Never give each island its own copy of the same reads. Two CentraKit islands loaded the same task, quote, invoice, customer and inbox lists through separate cached loaders.
+  - The failure to look for: every `"use cache: private"` island calls the request context factory again, repeating the session read, the JWT verification and the PermDock claims setup, and every island repeats the proxy's verification as well.
+- **At most one permission version read per request.** Every cache scope that checks permissions reads through a version cache that lives for the whole request or longer, never one per instance. PermDock's claims-first freshness and PostgREST sources memoized per instance, and each cache scope built a new instance, so each scope called the version RPC again.
+- **One read per list per page.** Islands that need the same data await one shared cached loader and pick the fields they need. Never give each island its own copy of the same reads, such as two islands that load the same lists through separate cached loaders.
 - **No auth or tenant reads in the static shell.** The static shell is prerendered, so Partial Prefetching and instant navigation can serve it at once.
   - Personal data stays in private islands inside `<Suspense>`, with a fallback shaped like the content it replaces.
   - Session content can still travel in the route's per-session App Shell. It joins the App Shell when its `stale` time is at least 5 minutes, and drops out of prefetching below 30 seconds. Check both numbers against the installed `cacheLife` docs.
-- **Background reconciles run after paint.** A realtime first-subscribe refresh or any other catch-up request starts only after the page has painted, and each one is listed in the baseline with its reason. In CentraKit two realtime subscriptions each sent a `POST` after paint to bring cached data up to date.
+- **Background reconciles run after paint.** A realtime first-subscribe refresh or any other catch-up request starts only after the page has painted, and each one is listed in the baseline with its reason, such as a realtime subscription that sends a `POST` after paint to bring cached data up to date.
 - **Sign-in finishes in a fixed number of round trips.** Name each round trip in the baseline. The redirect target does not repeat a check that sign-in just did, such as verifying the new session again or reloading the memberships sign-in already read.
 
 ## Web routes for agents

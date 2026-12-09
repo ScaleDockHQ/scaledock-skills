@@ -13,7 +13,7 @@ Applies to every repo kind. A tooling repo without TypeScript skips the tsconfig
   - Going from `@types/node` 25 or later down to 24 drops the global `CryptoKey` type. In runtime code, derive it with `Awaited<ReturnType<typeof crypto.subtle.importKey>>` rather than importing it from `node:crypto`.
   - Node strips TypeScript types natively, so never pass `--experimental-strip-types`.
 - **pnpm:** the latest release, as an exact version in `packageManager`, `engines` and `devEngines.packageManager` (`onFail: "download"`), never a range.
-  - `onFail: "download"`, not `"error"`: Vercel's build image ships an older pnpm 12, and `"error"` failed the install with `ERR_PNPM_BAD_PM_VERSION` in CentraKit and SignalDock. `"download"` fetches the pinned version, and the lockfile records its integrity hash.
+  - `onFail: "download"`, not `"error"`: Vercel's build image ships an older pnpm 12, and `"error"` failed the install with `ERR_PNPM_BAD_PM_VERSION` in SignalDock and another adopting app. `"download"` fetches the pinned version, and the lockfile records its integrity hash.
   - Never turn on Corepack (`ENABLE_EXPERIMENTAL_COREPACK`) on Vercel or in CI. Vercel marks it experimental, Node no longer bundles it after 24, and `devEngines` already selects pnpm. A repo that added the env var removes it in the Vercel dashboard by hand.
   - macOS Gatekeeper blocks the ad-hoc signed pnpm binary when a GUI git client (Cursor, SourceTree) runs the hooks. The report lists the fix as a manual step: add the client to Developer Tools in System Settings, Privacy and Security. `pnpm self-update` brings the block back.
 - **Root `package.json`:** `"private": true`, `"type": "module"`, `"license": "MIT"`.
@@ -89,7 +89,7 @@ A published package's `peerDependencies` ranges are open floors such as `>=19`, 
 - **`auditConfig.ignoreGhsas`** entries each carry the advisory ID, why it cannot be patched, and the condition that removes the entry.
 - **Drop unused optional peers.** Check `pnpm why` for large auto-installed optional peers and remove them with a commented `"-"` override (`nuxt: "-"`, `"@swc/cli": "-"`). PermDock's `node_modules/.pnpm` went from 6.6 GB to 3.7 GB after `pnpm prune`; record the size as a baseline.
 - **`peerDependencyRules.allowedVersions`** entries each carry a comment with the reason, like every other exception.
-- **`enableGlobalVirtualStore: false`.** It breaks Turbopack and Next.js file tracing (CentraKit tried and reverted it).
+- **`enableGlobalVirtualStore: false`.** It breaks Turbopack and Next.js file tracing (an adopter tried and reverted it).
 - **Library profile: no global `typescript` override.** An override would force the TypeScript matrix workspaces onto one version; use the named catalogs instead.
 - **Scoped overrides.** When one consumer needs a different version of a shared dependency, override it for that parent only (`"parent>dep": "1.2.3"`), never globally, so the other consumers keep theirs.
 - **`trustPolicy: no-downgrade`** can silently drop an optional platform binary, and the build then fails only on the platform that needs it (Linux on Vercel). Add one commented `trustPolicyExclude` entry for that exact version.
