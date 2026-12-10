@@ -985,6 +985,8 @@ async function parseCatalogEntry(entry) {
       return parseSitemap(entry);
     case "omg-specs":
       return parseOmg(entry);
+    case "static":
+      return parseStatic(entry);
     default:
       throw new Error(`unknown parser ${entry.parser}`);
   }
@@ -1253,6 +1255,23 @@ function row(entry, fields) {
     ...fields,
     catalogId: entry.id,
   };
+}
+
+function parseStatic(entry) {
+  return (entry.items ?? []).map((item) =>
+    row(entry, {
+      id: item.id,
+      title: item.title ?? item.id,
+      status: item.status ?? "listed",
+      date: item.date ?? "—",
+      url: item.url,
+      detail: item.detail ?? "",
+      tokens: [
+        ...tokensFromUrl(item.url),
+        ...(item.tokens ?? []).map((token) => String(token).toLowerCase()),
+      ],
+    }),
+  );
 }
 
 function publisherCatalog(entries, rowsById, skills, tokenMap) {
