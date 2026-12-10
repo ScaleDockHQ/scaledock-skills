@@ -1,0 +1,53 @@
+{
+  "version": "1.0.0",
+  "kind": "standard",
+  "organization": "ScaleDock",
+  "date": "December 2026",
+  "abstract": "Covers the OASIS WS-DD 1.1 suite: Web Services Dynamic Discovery (WS-Discovery) 1.1, Devices Profile for Web Services (DPWS) 1.1, and SOAP-over-UDP 1.1, all OASIS Standards from 1 July 2009. SKILL.md holds the core invariants and workflow; references split version lines and normative requirements with section citations.",
+  "versions": [
+    {
+      "id": "ws-discovery-1.1",
+      "label": "WS-Discovery 1.1",
+      "status": "current",
+      "revision": "OASIS Standard (2009-07-01)",
+      "family": "discovery"
+    },
+    {
+      "id": "dpws-1.1",
+      "label": "DPWS 1.1",
+      "status": "current",
+      "revision": "OASIS Standard (2009-07-01)",
+      "family": "dpws"
+    },
+    {
+      "id": "soap-over-udp-1.1",
+      "label": "SOAP-over-UDP 1.1",
+      "status": "current",
+      "revision": "OASIS Standard (2009-07-01)",
+      "family": "soap-over-udp"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Web Services Dynamic Discovery (WS-Discovery) Version 1.1",
+      "url": "https://docs.oasis-open.org/ws-dd/discovery/1.1/os/wsdd-discovery-1.1-spec-os.html",
+      "status": "OASIS Standard",
+      "revision": "1.1 (2009-07-01)",
+      "checked": "2026-12-10"
+    },
+    {
+      "title": "Devices Profile for Web Services (DPWS) Version 1.1",
+      "url": "https://docs.oasis-open.org/ws-dd/dpws/1.1/os/wsdd-dpws-1.1-spec-os.html",
+      "status": "OASIS Standard",
+      "revision": "1.1 (2009-07-01)",
+      "checked": "2026-12-10"
+    },
+    {
+      "title": "SOAP-over-UDP Version 1.1",
+      "url": "https://docs.oasis-open.org/ws-dd/soapoverudp/1.1/os/wsdd-soapoverudp-1.1-spec-os.html",
+      "status": "OASIS Standard",
+      "revision": "1.1 (2009-07-01)",
+      "checked": "2026-12-10"
+    }
+  ]
+}
