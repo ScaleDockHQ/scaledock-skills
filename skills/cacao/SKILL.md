@@ -5,7 +5,7 @@ description: >-
 license: MIT
 metadata:
   author: ScaleDockHQ
-  version: "1.0.1"
+  version: "1.1.0"
   kind: standard
 ---
 
@@ -67,3 +67,4 @@ Install related spec skills by name with `npx skills add ScaleDockHQ/scaledock-s
 Status uses the publishing body's own maturity term. Checked is the date the source was last read.
 
 - [CACAO 2.0](https://docs.oasis-open.org/cacao/security-playbooks/v2.0/security-playbooks-v2.0.html): OASIS Standard, CACAO Security Playbooks 2.0, fetched 2026-10-06 (OASIS Standard, 2026-10-06), checked 2026-10-06.
+- [CACAO Layout Extension 1.0](https://docs.oasis-open.org/cacao/layout-extension/v1.0/cs01/layout-extension-v1.0-cs01.html): OASIS Committee Specification 01, 04 April 2024, checked 2026-12-10.
