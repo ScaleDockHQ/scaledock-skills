@@ -165,6 +165,9 @@ export function tokensFromUrl(url) {
   const ecma = clean.match(/ecma-(\d+)/i);
   if (ecma) tokens.add(`ecma:${Number(ecma[1])}`);
 
+  const oasis = clean.match(/docs\.oasis-open\.org\/([a-z0-9-]+)(?:\/|$)/i);
+  if (oasis) tokens.add(`oasis:${oasis[1].toLowerCase()}`);
+
   return [...tokens];
 }
 
@@ -1103,7 +1106,10 @@ async function parseOasis(entry) {
         status: info.os ? "OASIS Standard" : "listed",
         date: "—",
         url: `https://docs.oasis-open.org/${id}/`,
-        tokens: [`url:https://docs.oasis-open.org/${id}`.toLowerCase()],
+        tokens: [
+          `oasis:${id}`,
+          `url:https://docs.oasis-open.org/${id}`.toLowerCase(),
+        ],
       }),
     );
 }
