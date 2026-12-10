@@ -1,0 +1,60 @@
+{
+  "version": "1.0.0",
+  "kind": "standard",
+  "organization": "ScaleDock",
+  "date": "December 2026",
+  "abstract": "Covers the OASIS searchRetrieve Version 1.0 standard (30 January 2013): SRU 2.0 (current), CQL 1.0 (current), and SRU 1.2 (legacy upgrade). SKILL.md holds the core invariants and workflow; references split version lines and upgrades from normative requirements across Parts 0, 2, 3, and 5.",
+  "versions": [
+    {
+      "id": "sru-2.0",
+      "label": "SRU 2.0",
+      "status": "current",
+      "revision": "OASIS Standard searchRetrieve v1.0 Part 3 (2013-01-30)",
+      "family": "sru"
+    },
+    {
+      "id": "sru-1.2",
+      "label": "SRU 1.2",
+      "status": "legacy",
+      "revision": "OASIS Standard searchRetrieve v1.0 Part 2 (2013-01-30)",
+      "family": "sru"
+    },
+    {
+      "id": "cql-1.0",
+      "label": "CQL 1.0",
+      "status": "current",
+      "revision": "OASIS Standard searchRetrieve v1.0 Part 5 (2013-01-30)",
+      "family": "cql"
+    }
+  ],
+  "sources": [
+    {
+      "title": "OASIS searchRetrieve: Part 0. Overview Version 1.0",
+      "url": "https://docs.oasis-open.org/search-ws/searchRetrieve/v1.0/os/part0-overview/searchRetrieve-v1.0-os-part0-overview.html",
+      "status": "OASIS Standard",
+      "revision": "v1.0 OASIS Standard (2013-01-30)",
+      "checked": "2026-12-10"
+    },
+    {
+      "title": "OASIS searchRetrieve: Part 2. searchRetrieve Operation: APD Binding for SRU 1.2 Version 1.0",
+      "url": "https://docs.oasis-open.org/search-ws/searchRetrieve/v1.0/os/part2-sru1.2/searchRetrieve-v1.0-os-part2-sru1.2.html",
+      "status": "OASIS Standard",
+      "revision": "v1.0 OASIS Standard (2013-01-30)",
+      "checked": "2026-12-10"
+    },
+    {
+      "title": "OASIS searchRetrieve: Part 3. searchRetrieve Operation: APD Binding for SRU 2.0 Version 1.0",
+      "url": "https://docs.oasis-open.org/search-ws/searchRetrieve/v1.0/os/part3-sru2.0/searchRetrieve-v1.0-os-part3-sru2.0.html",
+      "status": "OASIS Standard",
+      "revision": "v1.0 OASIS Standard (2013-01-30)",
+      "checked": "2026-12-10"
+    },
+    {
+      "title": "OASIS searchRetrieve: Part 5. CQL: The Contextual Query Language Version 1.0",
+      "url": "https://docs.oasis-open.org/search-ws/searchRetrieve/v1.0/os/part5-cql/searchRetrieve-v1.0-os-part5-cql.html",
+      "status": "OASIS Standard",
+      "revision": "v1.0 OASIS Standard (2013-01-30)",
+      "checked": "2026-12-10"
+    }
+  ]
+}
