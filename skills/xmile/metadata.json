@@ -1,0 +1,24 @@
+{
+  "version": "1.0.0",
+  "kind": "standard",
+  "organization": "ScaleDock",
+  "date": "December 2026",
+  "abstract": "Covers the OASIS XML Interchange Language for System Dynamics (XMILE) Version 1.0 standard for sharing, validating, and simulating System Dynamics models. XMILE 1.0 (OASIS Standard, 14 December 2015) is the current line. SKILL.md holds the workflow and core invariants; references split version tracking and section-cited normative requirements.",
+  "versions": [
+    {
+      "id": "xmile-1.0",
+      "label": "XMILE 1.0",
+      "status": "current",
+      "revision": "Version 1.0 (OASIS Standard, 14 December 2015)"
+    }
+  ],
+  "sources": [
+    {
+      "title": "XML Interchange Language for System Dynamics (XMILE) Version 1.0",
+      "url": "https://docs.oasis-open.org/xmile/xmile/v1.0/os/xmile-v1.0-os.html",
+      "status": "OASIS Standard",
+      "revision": "Version 1.0 (14 December 2015)",
+      "checked": "2026-12-10"
+    }
+  ]
+}
