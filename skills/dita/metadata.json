@@ -1,0 +1,38 @@
+{
+  "version": "1.0.0",
+  "kind": "standard",
+  "organization": "ScaleDock",
+  "date": "December 2026",
+  "abstract": "Covers OASIS Darwin Information Typing Architecture (DITA) 1.3 (Part 0 Overview, Part 1 Base Edition, and Approved Errata 02). DITA 1.3 is current. SKILL.md holds the core invariants and workflow; references split version lines and normative requirements from the pinned OASIS specification text.",
+  "versions": [
+    {
+      "id": "dita-1.3",
+      "label": "DITA 1.3",
+      "status": "current",
+      "revision": "OASIS Standard (17 December 2015) with Errata 02 (19 June 2018)"
+    }
+  ],
+  "sources": [
+    {
+      "title": "DITA Version 1.3 Part 0: Overview",
+      "url": "https://docs.oasis-open.org/dita/dita/v1.3/os/part0-overview/dita-v1.3-os-part0-overview.html",
+      "status": "OASIS Standard",
+      "revision": "17 December 2015",
+      "checked": "2026-12-10"
+    },
+    {
+      "title": "DITA Version 1.3 Part 1: Base Edition",
+      "url": "https://docs.oasis-open.org/dita/dita/v1.3/os/part1-base/dita-v1.3-os-part1-base.html",
+      "status": "OASIS Standard",
+      "revision": "17 December 2015",
+      "checked": "2026-12-10"
+    },
+    {
+      "title": "DITA Version 1.3 Errata 02",
+      "url": "https://docs.oasis-open.org/dita/dita/v1.3/errata02/os/dita-v1.3-errata02-os.html",
+      "status": "OASIS Approved Errata",
+      "revision": "19 June 2018",
+      "checked": "2026-12-10"
+    }
+  ]
+}
