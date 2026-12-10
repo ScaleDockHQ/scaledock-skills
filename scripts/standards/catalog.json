@@ -156,6 +156,874 @@
       "parser": "omg-specs",
       "url": "https://www.omg.org/spec/",
       "note": "One row per specification linked from the OMG spec index."
+    },
+    {
+      "id": "openid-specs",
+      "publisher": "OpenID Foundation",
+      "title": "OpenID specifications",
+      "parser": "html-links",
+      "url": "https://openid.net/developers/specs/",
+      "linkPattern": "^https://openid\\.net/specs/[^/]+\\.html$",
+      "note": "Final and draft specifications linked from openid.net/developers/specs/."
+    },
+    {
+      "id": "oai-repos",
+      "publisher": "OpenAPI Initiative",
+      "title": "OpenAPI Initiative repositories",
+      "parser": "github-org",
+      "org": "OAI",
+      "url": "https://api.github.com/orgs/OAI/repos?per_page=100&sort=pushed&type=public",
+      "note": "Public repositories under github.com/OAI (OpenAPI, Arazzo, Overlay)."
+    },
+    {
+      "id": "iana-protocols",
+      "publisher": "IANA",
+      "title": "IANA protocol registries",
+      "parser": "html-links",
+      "url": "https://www.iana.org/protocols",
+      "linkPattern": "^https://www\\.iana\\.org/assignments/[a-z0-9-]+/?$",
+      "note": "Protocol registries linked from iana.org/protocols."
+    },
+    {
+      "id": "ogc-standards",
+      "publisher": "OGC",
+      "title": "OGC standards",
+      "parser": "html-links",
+      "url": "https://www.ogc.org/standards/",
+      "linkPattern": "^https://www\\.ogc\\.org/standards/[a-z0-9-]+/?$",
+      "note": "Standards linked from ogc.org/standards/."
+    },
+    {
+      "id": "iab-standards",
+      "publisher": "IAB Tech Lab",
+      "title": "IAB Tech Lab standards",
+      "parser": "html-links",
+      "url": "https://iabtechlab.com/standards/",
+      "linkPattern": "^https://iabtechlab\\.com/standards/[a-z0-9-]+/?$",
+      "note": "Standards linked from iabtechlab.com/standards/."
+    },
+    {
+      "id": "kantara-repos",
+      "publisher": "Kantara",
+      "title": "Kantara Initiative repositories",
+      "parser": "github-org",
+      "org": "KantaraInitiative",
+      "url": "https://api.github.com/orgs/KantaraInitiative/repos?per_page=100&sort=pushed&type=public",
+      "note": "Public repositories under github.com/KantaraInitiative."
+    },
+    {
+      "id": "dif-repos",
+      "publisher": "DIF",
+      "title": "Decentralized Identity Foundation repositories",
+      "parser": "github-org",
+      "org": "decentralized-identity",
+      "url": "https://api.github.com/orgs/decentralized-identity/repos?per_page=100&sort=pushed&type=public",
+      "note": "Public repositories under github.com/decentralized-identity."
+    },
+    {
+      "id": "bsi-tr",
+      "publisher": "BSI",
+      "title": "BSI Technical Guidelines",
+      "parser": "html-links",
+      "url": "https://www.bsi.bund.de/EN/Themen/Unternehmen-und-Organisationen/Standards-und-Zertifizierung/Technische-Richtlinien/technische-richtlinien_node.html",
+      "linkPattern": "TR-0[0-9]{4}",
+      "note": "BSI Technical Guidelines (TR-0xxxx) linked from the BSI index."
+    },
+    {
+      "id": "eclipse-edc-repos",
+      "publisher": "Eclipse Foundation",
+      "title": "Eclipse Dataspace repositories",
+      "parser": "github-org",
+      "org": "eclipse-edc",
+      "url": "https://api.github.com/orgs/eclipse-edc/repos?per_page=100&sort=pushed&type=public",
+      "note": "Public repositories under github.com/eclipse-edc."
+    },
+    {
+      "id": "mlcommons-repos",
+      "publisher": "MLCommons",
+      "title": "MLCommons repositories",
+      "parser": "github-org",
+      "org": "mlcommons",
+      "url": "https://api.github.com/orgs/mlcommons/repos?per_page=100&sort=pushed&type=public",
+      "note": "Public repositories under github.com/mlcommons (Croissant, MLPerf, AILuminate)."
+    },
+    {
+      "id": "lf-ai-onnx-repos",
+      "publisher": "LF AI & Data",
+      "title": "LF AI & Data ONNX repositories",
+      "parser": "github-org",
+      "org": "onnx",
+      "url": "https://api.github.com/orgs/onnx/repos?per_page=100&sort=pushed&type=public",
+      "note": "Public repositories under github.com/onnx (ONNX specification and tools)."
+    },
+    {
+      "id": "cosai-repos",
+      "publisher": "CoSAI",
+      "title": "Coalition for Secure AI repositories",
+      "parser": "github-org",
+      "org": "cosai-oasis",
+      "url": "https://api.github.com/orgs/cosai-oasis/repos?per_page=100&sort=pushed&type=public",
+      "note": "Public repositories under github.com/cosai-oasis."
+    },
+    {
+      "id": "etsi-sai-static",
+      "publisher": "ETSI TC SAI",
+      "title": "ETSI Securing Artificial Intelligence",
+      "parser": "static",
+      "url": "https://www.etsi.org/committee/sai",
+      "note": "Key ETSI TC SAI deliverables (the committee page has no machine-readable spec list).",
+      "items": [
+        {
+          "id": "ETSI-EN-304-223",
+          "title": "ETSI EN 304 223 Securing Artificial Intelligence (SAI); Baseline Cyber Security Requirements for AI Models and Systems",
+          "url": "https://www.etsi.org/deliver/etsi_en/304200_304299/304223/"
+        },
+        {
+          "id": "ETSI-GR-SAI-004",
+          "title": "ETSI GR SAI 004 Problem Statement",
+          "url": "https://www.etsi.org/deliver/etsi_gr/SAI/001_099/004/"
+        },
+        {
+          "id": "ETSI-GR-SAI-005",
+          "title": "ETSI GR SAI 005 Mitigation Strategy Report",
+          "url": "https://www.etsi.org/deliver/etsi_gr/SAI/001_099/005/"
+        }
+      ]
+    },
+    {
+      "id": "csa-static",
+      "publisher": "Cloud Security Alliance",
+      "title": "Cloud Security Alliance frameworks",
+      "parser": "static",
+      "url": "https://cloudsecurityalliance.org/research/artifacts",
+      "note": "Flagship Cloud Security Alliance specifications and control frameworks.",
+      "items": [
+        {
+          "id": "csa-ccm",
+          "title": "Cloud Controls Matrix (CCM)",
+          "url": "https://cloudsecurityalliance.org/research/cloud-controls-matrix"
+        },
+        {
+          "id": "csa-aicm",
+          "title": "AI Controls Matrix (AICM)",
+          "url": "https://cloudsecurityalliance.org/artifacts/ai-controls-matrix"
+        },
+        {
+          "id": "csa-caiq",
+          "title": "Consensus Assessments Initiative Questionnaire (CAIQ)",
+          "url": "https://cloudsecurityalliance.org/research/cloud-controls-matrix"
+        }
+      ]
+    },
+    {
+      "id": "finos-repos",
+      "publisher": "FINOS",
+      "title": "FINOS repositories",
+      "parser": "github-org",
+      "org": "finos",
+      "url": "https://api.github.com/orgs/finos/repos?per_page=100&sort=pushed&type=public",
+      "note": "Public repositories under github.com/finos (FDC3, AI Governance Framework)."
+    },
+    {
+      "id": "iptc-standards",
+      "publisher": "IPTC",
+      "title": "IPTC standards",
+      "parser": "html-links",
+      "url": "https://iptc.org/standards/",
+      "linkPattern": "^https://iptc\\.org/standards/[a-z0-9-]+/?$",
+      "note": "Standards linked from iptc.org/standards/ (including Photo Metadata and Digital Source Type)."
+    },
+    {
+      "id": "cabforum-repos",
+      "publisher": "CA/Browser Forum",
+      "title": "CA/Browser Forum repositories",
+      "parser": "github-org",
+      "org": "cabforum",
+      "url": "https://api.github.com/orgs/cabforum/repos?per_page=100&sort=pushed&type=public",
+      "note": "Public repositories under github.com/cabforum (TLS, S/MIME, Code Signing Baseline Requirements)."
+    },
+    {
+      "id": "pci-ssc-static",
+      "publisher": "PCI SSC",
+      "title": "PCI Security Standards Council",
+      "parser": "static",
+      "url": "https://www.pcisecuritystandards.org/document_library/",
+      "note": "Core PCI SSC standards (document library requires click-through licence).",
+      "items": [
+        {
+          "id": "pci-dss",
+          "title": "PCI Data Security Standard (PCI DSS)",
+          "url": "https://www.pcisecuritystandards.org/standards/pci-dss/"
+        },
+        {
+          "id": "pci-ssf",
+          "title": "PCI Software Security Framework (SSF)",
+          "url": "https://www.pcisecuritystandards.org/standards/software-security/"
+        },
+        {
+          "id": "pci-3ds",
+          "title": "PCI 3-D Secure Core Security Standard",
+          "url": "https://www.pcisecuritystandards.org/document_library/?category=3ds"
+        }
+      ]
+    },
+    {
+      "id": "cis-static",
+      "publisher": "CIS",
+      "title": "Center for Internet Security",
+      "parser": "static",
+      "url": "https://www.cisecurity.org/controls",
+      "note": "Core CIS frameworks (full benchmark PDFs require registration).",
+      "items": [
+        {
+          "id": "cis-controls",
+          "title": "CIS Critical Security Controls v8.1",
+          "url": "https://www.cisecurity.org/controls/v8-1"
+        },
+        {
+          "id": "cis-benchmarks",
+          "title": "CIS Benchmarks",
+          "url": "https://www.cisecurity.org/cis-benchmarks"
+        }
+      ]
+    },
+    {
+      "id": "fedramp-repos",
+      "publisher": "FedRAMP",
+      "title": "FedRAMP repositories",
+      "parser": "github-org",
+      "org": "FedRAMP",
+      "url": "https://api.github.com/orgs/FedRAMP/repos?per_page=100&sort=pushed&type=public",
+      "note": "Public repositories under github.com/FedRAMP (FedRAMP 20x, OSCAL automation, RFCs)."
+    },
+    {
+      "id": "cmmc-static",
+      "publisher": "CMMC",
+      "title": "Cybersecurity Maturity Model Certification",
+      "parser": "static",
+      "url": "https://dodcio.defense.gov/CMMC/Documentation/",
+      "note": "CMMC 2.0 model and assessment guides.",
+      "items": [
+        {
+          "id": "cmmc-2.0",
+          "title": "CMMC Model Overview 2.13 (32 CFR Part 170)",
+          "url": "https://dodcio.defense.gov/CMMC/Model/"
+        },
+        {
+          "id": "cmmc-assessment",
+          "title": "CMMC Assessment Guides",
+          "url": "https://dodcio.defense.gov/CMMC/Documentation/"
+        }
+      ]
+    },
+    {
+      "id": "ncsc-uk-static",
+      "publisher": "NCSC UK",
+      "title": "UK National Cyber Security Centre frameworks",
+      "parser": "static",
+      "url": "https://www.ncsc.gov.uk/collection/caf",
+      "note": "Core NCSC UK assurance frameworks.",
+      "items": [
+        {
+          "id": "ncsc-caf",
+          "title": "Cyber Assessment Framework (CAF)",
+          "url": "https://www.ncsc.gov.uk/collection/caf"
+        },
+        {
+          "id": "cyber-essentials",
+          "title": "Cyber Essentials",
+          "url": "https://www.ncsc.gov.uk/cyberessentials/overview"
+        }
+      ]
+    },
+    {
+      "id": "asd-static",
+      "publisher": "ASD",
+      "title": "Australian Signals Directorate frameworks",
+      "parser": "static",
+      "url": "https://www.cyber.gov.au/resources-business-and-government/essential-cyber-security/essential-eight",
+      "note": "Core ASD cybersecurity frameworks.",
+      "items": [
+        {
+          "id": "essential-eight",
+          "title": "Essential Eight Maturity Model",
+          "url": "https://www.cyber.gov.au/resources-business-and-government/essential-cyber-security/essential-eight/essential-eight-maturity-model"
+        },
+        {
+          "id": "asd-ism",
+          "title": "Information Security Manual (ISM)",
+          "url": "https://www.cyber.gov.au/resources-business-and-government/essential-cyber-security/ism"
+        }
+      ]
+    },
+    {
+      "id": "enisa-publications",
+      "publisher": "ENISA",
+      "title": "ENISA publications",
+      "parser": "html-links",
+      "url": "https://www.enisa.europa.eu/publications",
+      "linkPattern": "^https://www\\.enisa\\.europa\\.eu/publications/[a-z0-9-]+/?$",
+      "note": "Publications linked from enisa.europa.eu/publications."
+    },
+    {
+      "id": "tcg-repos",
+      "publisher": "TCG",
+      "title": "Trusted Computing Group repositories",
+      "parser": "github-org",
+      "org": "trustedcomputinggroup",
+      "url": "https://api.github.com/orgs/trustedcomputinggroup/repos?per_page=100&sort=pushed&type=public",
+      "note": "Public repositories under github.com/trustedcomputinggroup (TPM 2.0, DICE, PC Client)."
+    },
+    {
+      "id": "common-criteria-static",
+      "publisher": "Common Criteria",
+      "title": "Common Criteria for IT Security Evaluation",
+      "parser": "static",
+      "url": "https://www.commoncriteriaportal.org/cc/",
+      "note": "Common Criteria parts and evaluation methodology (portal blocks automated fetches).",
+      "items": [
+        {
+          "id": "cc-2022",
+          "title": "Common Criteria CC:2022 (ISO/IEC 15408)",
+          "url": "https://www.commoncriteriaportal.org/cc/"
+        },
+        {
+          "id": "cem-2022",
+          "title": "Common Evaluation Methodology CEM:2022 (ISO/IEC 18045)",
+          "url": "https://www.commoncriteriaportal.org/cc/"
+        }
+      ]
+    },
+    {
+      "id": "dmtf-repos",
+      "publisher": "DMTF",
+      "title": "DMTF repositories",
+      "parser": "github-org",
+      "org": "DMTF",
+      "url": "https://api.github.com/orgs/DMTF/repos?per_page=100&sort=pushed&type=public",
+      "note": "Public repositories under github.com/DMTF (Redfish, SPDM, SMBIOS, PLDM)."
+    },
+    {
+      "id": "uefi-static",
+      "publisher": "UEFI Forum",
+      "title": "UEFI Forum specifications",
+      "parser": "static",
+      "url": "https://uefi.org/specifications",
+      "note": "Core UEFI Forum specifications (uefi.org returns 403 to automated fetches).",
+      "items": [
+        {
+          "id": "uefi-spec",
+          "title": "UEFI Specification",
+          "url": "https://uefi.org/specs/UEFI/2.11/"
+        },
+        {
+          "id": "acpi-spec",
+          "title": "ACPI Specification",
+          "url": "https://uefi.org/specs/ACPI/6.5/"
+        },
+        {
+          "id": "uefi-pi",
+          "title": "UEFI Platform Initialization (PI) Specification",
+          "url": "https://uefi.org/specs/PI/1.8/"
+        }
+      ]
+    },
+    {
+      "id": "ocp-repos",
+      "publisher": "Open Compute Project",
+      "title": "Open Compute Project repositories",
+      "parser": "github-org",
+      "org": "opencomputeproject",
+      "url": "https://api.github.com/orgs/opencomputeproject/repos?per_page=100&sort=pushed&type=public",
+      "note": "Public repositories under github.com/opencomputeproject."
+    },
+    {
+      "id": "opengroup-static",
+      "publisher": "The Open Group",
+      "title": "The Open Group standards",
+      "parser": "static",
+      "url": "https://www.opengroup.org/standards",
+      "note": "Core Open Group specifications.",
+      "items": [
+        {
+          "id": "posix-2024",
+          "title": "POSIX.1-2024 (IEEE Std 1003.1-2024 / Base Specifications Issue 8)",
+          "url": "https://pubs.opengroup.org/onlinepubs/9799919799/"
+        },
+        {
+          "id": "togaf",
+          "title": "TOGAF Standard, 10th Edition",
+          "url": "https://pubs.opengroup.org/togaf-standard/"
+        },
+        {
+          "id": "archimate",
+          "title": "ArchiMate 3.2 Specification",
+          "url": "https://pubs.opengroup.org/architecture/archimate3-doc/"
+        }
+      ]
+    },
+    {
+      "id": "freedesktop-specs",
+      "publisher": "freedesktop.org",
+      "title": "freedesktop.org specifications",
+      "parser": "html-links",
+      "url": "https://specifications.freedesktop.org/",
+      "linkPattern": "^https://specifications\\.freedesktop\\.org/(?!static/)[a-z0-9-]+/latest/?$",
+      "note": "XDG and desktop specifications linked from specifications.freedesktop.org."
+    },
+    {
+      "id": "khronos-repos",
+      "publisher": "Khronos",
+      "title": "Khronos Group repositories",
+      "parser": "github-org",
+      "org": "KhronosGroup",
+      "url": "https://api.github.com/orgs/KhronosGroup/repos?per_page=100&sort=pushed&type=public",
+      "note": "Public repositories under github.com/KhronosGroup (glTF, Vulkan, OpenXR, SYCL)."
+    },
+    {
+      "id": "apache-static",
+      "publisher": "Apache Software Foundation",
+      "title": "Apache data format specifications",
+      "parser": "static",
+      "url": "https://projects.apache.org/",
+      "note": "Open data and table format specifications governed by the Apache Software Foundation.",
+      "items": [
+        {
+          "id": "apache-arrow",
+          "title": "Apache Arrow Columnar Format",
+          "url": "https://arrow.apache.org/docs/format/Columnar.html"
+        },
+        {
+          "id": "apache-parquet",
+          "title": "Apache Parquet Format",
+          "url": "https://parquet.apache.org/docs/file-format/"
+        },
+        {
+          "id": "apache-avro",
+          "title": "Apache Avro Specification",
+          "url": "https://avro.apache.org/docs/current/specification/"
+        },
+        {
+          "id": "apache-iceberg",
+          "title": "Apache Iceberg Table Specification",
+          "url": "https://iceberg.apache.org/spec/"
+        }
+      ]
+    },
+    {
+      "id": "pdf-association-repos",
+      "publisher": "PDF Association",
+      "title": "PDF Association repositories",
+      "parser": "github-org",
+      "org": "pdf-association",
+      "url": "https://api.github.com/orgs/pdf-association/repos?per_page=100&sort=pushed&type=public",
+      "note": "Public repositories under github.com/pdf-association (PDF 2.0, PDF/UA, Arlington model)."
+    },
+    {
+      "id": "aomedia-repos",
+      "publisher": "AOMedia",
+      "title": "Alliance for Open Media repositories",
+      "parser": "github-org",
+      "org": "AOMediaCodec",
+      "url": "https://api.github.com/orgs/AOMediaCodec/repos?per_page=100&sort=pushed&type=public",
+      "note": "Public repositories under github.com/AOMediaCodec (AV1, AVIF, IAMF)."
+    },
+    {
+      "id": "dashif-repos",
+      "publisher": "DASH-IF",
+      "title": "DASH Industry Forum repositories",
+      "parser": "github-org",
+      "org": "Dash-Industry-Forum",
+      "url": "https://api.github.com/orgs/Dash-Industry-Forum/repos?per_page=100&sort=pushed&type=public",
+      "note": "Public repositories under github.com/Dash-Industry-Forum."
+    },
+    {
+      "id": "dcmi-specs",
+      "publisher": "DCMI",
+      "title": "Dublin Core Metadata Initiative specifications",
+      "parser": "html-links",
+      "url": "https://www.dublincore.org/specifications/",
+      "linkPattern": "^https://www\\.dublincore\\.org/specifications/dublin-core/",
+      "note": "Specifications linked from dublincore.org/specifications/."
+    },
+    {
+      "id": "iiif-repos",
+      "publisher": "IIIF",
+      "title": "IIIF Consortium repositories",
+      "parser": "github-org",
+      "org": "IIIF",
+      "url": "https://api.github.com/orgs/IIIF/repos?per_page=100&sort=pushed&type=public",
+      "note": "Public repositories under github.com/IIIF (Image API, Presentation API, Search API)."
+    },
+    {
+      "id": "niso-standards",
+      "publisher": "NISO",
+      "title": "NISO standards committees",
+      "parser": "html-links",
+      "url": "https://www.niso.org/standards-committees",
+      "linkPattern": "^https://www\\.niso\\.org/standards-committees/[a-z0-9-]+/?$",
+      "note": "Standards committees and specs linked from niso.org/standards-committees (including JATS, BITS, STS)."
+    },
+    {
+      "id": "loc-standards",
+      "publisher": "Library of Congress",
+      "title": "Library of Congress standards",
+      "parser": "html-links",
+      "url": "https://www.loc.gov/standards/",
+      "linkPattern": "^https://www\\.loc\\.gov/standards/[a-z0-9-]+/?$",
+      "note": "Standards linked from loc.gov/standards/ (BIBFRAME, PREMIS, METS, MODS, SRU)."
+    },
+    {
+      "id": "pypa-specs",
+      "publisher": "PyPA",
+      "title": "Python Packaging Authority specifications",
+      "parser": "html-links",
+      "url": "https://packaging.python.org/en/latest/specifications/",
+      "linkPattern": "^https://packaging\\.python\\.org/en/latest/specifications/[a-z0-9-]+/?$",
+      "note": "Interoperability specifications linked from packaging.python.org."
+    },
+    {
+      "id": "xbrl-specs",
+      "publisher": "XBRL International",
+      "title": "XBRL specifications",
+      "parser": "html-links",
+      "url": "https://specifications.xbrl.org/specifications.html",
+      "linkPattern": "^https://specifications\\.xbrl\\.org/work-product-index-",
+      "note": "Specification work products linked from specifications.xbrl.org."
+    },
+    {
+      "id": "iso20022-static",
+      "publisher": "ISO 20022",
+      "title": "ISO 20022 Financial Services Messaging",
+      "parser": "static",
+      "url": "https://www.iso20022.org/iso-20022-message-definitions",
+      "note": "Key ISO 20022 message families.",
+      "items": [
+        {
+          "id": "iso20022-pain",
+          "title": "ISO 20022 Payments Initiation (pain)",
+          "url": "https://www.iso20022.org/catalogue-messages/iso-20022-messages-archive"
+        },
+        {
+          "id": "iso20022-pacs",
+          "title": "ISO 20022 Payments Clearing and Settlement (pacs)",
+          "url": "https://www.iso20022.org/catalogue-messages/iso-20022-messages-archive"
+        },
+        {
+          "id": "iso20022-camt",
+          "title": "ISO 20022 Cash Management (camt)",
+          "url": "https://www.iso20022.org/catalogue-messages/iso-20022-messages-archive"
+        }
+      ]
+    },
+    {
+      "id": "fix-standards",
+      "publisher": "FIX Trading Community",
+      "title": "FIX Trading Community standards",
+      "parser": "html-links",
+      "url": "https://www.fixtrading.org/standards/",
+      "linkPattern": "^https://(?:www\\.)?fixtrading\\.org/standards/[a-z0-9-]+/?$",
+      "note": "Standards linked from fixtrading.org/standards/."
+    },
+    {
+      "id": "emvco-static",
+      "publisher": "EMVCo",
+      "title": "EMVCo specifications",
+      "parser": "static",
+      "url": "https://www.emvco.com/specifications/",
+      "note": "Core EMVCo payment specifications (downloads require click-through licence).",
+      "items": [
+        {
+          "id": "emv-3ds",
+          "title": "EMV 3-D Secure Protocol and Core Functions",
+          "url": "https://www.emvco.com/emv-technologies/3-d-secure/"
+        },
+        {
+          "id": "emv-tokenisation",
+          "title": "EMV Payment Tokenisation",
+          "url": "https://www.emvco.com/emv-technologies/payment-tokenisation/"
+        },
+        {
+          "id": "emv-qr",
+          "title": "EMV QR Code Specification for Payment Systems",
+          "url": "https://www.emvco.com/emv-technologies/qr-codes/"
+        }
+      ]
+    },
+    {
+      "id": "uncefact-static",
+      "publisher": "UN/CEFACT",
+      "title": "UN/CEFACT trade standards",
+      "parser": "static",
+      "url": "https://unece.org/trade/uncefact/standards",
+      "note": "Core UN/CEFACT standards (unece.org returns 403 to automated fetches).",
+      "items": [
+        {
+          "id": "un-edifact",
+          "title": "UN/EDIFACT",
+          "url": "https://unece.org/trade/uncefact/introducing-unedifact"
+        },
+        {
+          "id": "uncefact-cii",
+          "title": "UN/CEFACT Cross Industry Invoice (CII)",
+          "url": "https://unece.org/trade/uncefact/xml-schemas"
+        }
+      ]
+    },
+    {
+      "id": "ihe-profiles",
+      "publisher": "IHE",
+      "title": "IHE Technical Frameworks",
+      "parser": "html-links",
+      "url": "https://profiles.ihe.net/",
+      "linkPattern": "^https://profiles\\.ihe\\.net/[A-Z]{2,}/?$",
+      "note": "Domain technical framework indexes at profiles.ihe.net."
+    },
+    {
+      "id": "cdisc-standards",
+      "publisher": "CDISC",
+      "title": "CDISC foundational standards",
+      "parser": "html-links",
+      "url": "https://www.cdisc.org/standards/foundational",
+      "linkPattern": "^https://www\\.cdisc\\.org/standards/foundational/[a-z0-9-]+/?$",
+      "note": "Foundational clinical research standards linked from cdisc.org."
+    },
+    {
+      "id": "3gpp-static",
+      "publisher": "3GPP",
+      "title": "3GPP specification series",
+      "parser": "static",
+      "url": "https://www.3gpp.org/specifications-technologies/specifications-by-series",
+      "note": "Major 3GPP specification series.",
+      "items": [
+        {
+          "id": "3gpp-23-series",
+          "title": "3GPP 23-series (Technical realization, 5G System TS 23.501)",
+          "url": "https://www.3gpp.org/DynaReport/23-series.htm"
+        },
+        {
+          "id": "3gpp-29-series",
+          "title": "3GPP 29-series (Core network protocols, 5G SBA APIs)",
+          "url": "https://www.3gpp.org/DynaReport/29-series.htm"
+        },
+        {
+          "id": "3gpp-33-series",
+          "title": "3GPP 33-series (Security aspects)",
+          "url": "https://www.3gpp.org/DynaReport/33-series.htm"
+        },
+        {
+          "id": "3gpp-38-series",
+          "title": "3GPP 38-series (5G NR radio)",
+          "url": "https://www.3gpp.org/DynaReport/38-series.htm"
+        }
+      ]
+    },
+    {
+      "id": "itu-t-static",
+      "publisher": "ITU-T",
+      "title": "ITU-T Recommendation series",
+      "parser": "static",
+      "url": "https://www.itu.int/ITU-T/recommendations/index.aspx",
+      "note": "Key ITU-T Recommendation series.",
+      "items": [
+        {
+          "id": "itu-t-e",
+          "title": "ITU-T E-series (E.164 numbering)",
+          "url": "https://www.itu.int/ITU-T/recommendations/index.aspx?ser=E"
+        },
+        {
+          "id": "itu-t-h",
+          "title": "ITU-T H-series (H.264/AVC, H.265/HEVC, H.266/VVC)",
+          "url": "https://www.itu.int/ITU-T/recommendations/index.aspx?ser=H"
+        },
+        {
+          "id": "itu-t-x",
+          "title": "ITU-T X-series (X.509, X.680 ASN.1)",
+          "url": "https://www.itu.int/ITU-T/recommendations/index.aspx?ser=X"
+        }
+      ]
+    },
+    {
+      "id": "camara-repos",
+      "publisher": "GSMA and CAMARA",
+      "title": "CAMARA Project repositories",
+      "parser": "github-org",
+      "org": "camaraproject",
+      "url": "https://api.github.com/orgs/camaraproject/repos?per_page=100&sort=pushed&type=public",
+      "note": "Public telco Open Gateway API repositories under github.com/camaraproject."
+    },
+    {
+      "id": "tmforum-repos",
+      "publisher": "TM Forum",
+      "title": "TM Forum Open API repositories",
+      "parser": "github-org",
+      "org": "tmforum-apis",
+      "url": "https://api.github.com/orgs/tmforum-apis/repos?per_page=100&sort=pushed&type=public",
+      "note": "Public Open API repositories under github.com/tmforum-apis."
+    },
+    {
+      "id": "broadband-forum-repos",
+      "publisher": "Broadband Forum",
+      "title": "Broadband Forum repositories",
+      "parser": "github-org",
+      "org": "BroadbandForum",
+      "url": "https://api.github.com/orgs/BroadbandForum/repos?per_page=100&sort=pushed&type=public",
+      "note": "Public repositories under github.com/BroadbandForum (USP/TR-369, TR-069, CWMP)."
+    },
+    {
+      "id": "bluetooth-sig-static",
+      "publisher": "Bluetooth SIG",
+      "title": "Bluetooth SIG specifications",
+      "parser": "static",
+      "url": "https://www.bluetooth.com/specifications/specs/",
+      "note": "Core Bluetooth SIG specifications.",
+      "items": [
+        {
+          "id": "bluetooth-core",
+          "title": "Bluetooth Core Specification",
+          "url": "https://www.bluetooth.com/specifications/specs/core-specification/"
+        },
+        {
+          "id": "bluetooth-mesh",
+          "title": "Bluetooth Mesh Profile",
+          "url": "https://www.bluetooth.com/specifications/specs/mesh-protocol/"
+        },
+        {
+          "id": "bluetooth-le-audio",
+          "title": "Bluetooth LE Audio / BAP",
+          "url": "https://www.bluetooth.com/specifications/specs/basic-audio-profile/"
+        }
+      ]
+    },
+    {
+      "id": "lora-alliance-static",
+      "publisher": "LoRa Alliance",
+      "title": "LoRaWAN specifications",
+      "parser": "static",
+      "url": "https://resources.lora-alliance.org/technical-specifications",
+      "note": "Core LoRaWAN technical specifications.",
+      "items": [
+        {
+          "id": "lorawan-l2",
+          "title": "LoRaWAN L2 1.0.4 Specification",
+          "url": "https://resources.lora-alliance.org/technical-specifications/ts001-1-0-4-lorawan-l2-1-0-4-specification"
+        },
+        {
+          "id": "lorawan-rp",
+          "title": "LoRaWAN Regional Parameters RP2-1.0.4",
+          "url": "https://resources.lora-alliance.org/technical-specifications/rp2-1-0-4-regional-parameters"
+        },
+        {
+          "id": "lorawan-backend",
+          "title": "LoRaWAN Backend Interfaces TS002",
+          "url": "https://resources.lora-alliance.org/technical-specifications/ts002-1-1-0-lorawan-backend-interfaces"
+        }
+      ]
+    },
+    {
+      "id": "onem2m-static",
+      "publisher": "oneM2M",
+      "title": "oneM2M Technical Specifications",
+      "parser": "static",
+      "url": "https://www.onem2m.org/technical/published-specifications",
+      "note": "Core oneM2M IoT service layer specifications.",
+      "items": [
+        {
+          "id": "onem2m-ts-0001",
+          "title": "oneM2M TS-0001 Functional Architecture",
+          "url": "https://www.onem2m.org/technical/published-specifications"
+        },
+        {
+          "id": "onem2m-ts-0004",
+          "title": "oneM2M TS-0004 Service Layer Core Protocol",
+          "url": "https://www.onem2m.org/technical/published-specifications"
+        }
+      ]
+    },
+    {
+      "id": "asam-standards",
+      "publisher": "ASAM",
+      "title": "ASAM standards",
+      "parser": "html-links",
+      "url": "https://www.asam.net/standards/",
+      "linkPattern": "^https://www\\.asam\\.net/standards/detail/[a-z0-9-]+/?$",
+      "note": "Standards linked from asam.net/standards/ (OpenDRIVE, OpenSCENARIO, MDF, XCP)."
+    },
+    {
+      "id": "covesa-repos",
+      "publisher": "COVESA",
+      "title": "COVESA repositories",
+      "parser": "github-org",
+      "org": "COVESA",
+      "url": "https://api.github.com/orgs/COVESA/repos?per_page=100&sort=pushed&type=public",
+      "note": "Public repositories under github.com/COVESA (Vehicle Signal Specification)."
+    },
+    {
+      "id": "autosar-static",
+      "publisher": "AUTOSAR",
+      "title": "AUTOSAR platforms",
+      "parser": "static",
+      "url": "https://www.autosar.org/standards",
+      "note": "Core AUTOSAR platform standards.",
+      "items": [
+        {
+          "id": "autosar-classic",
+          "title": "AUTOSAR Classic Platform",
+          "url": "https://www.autosar.org/standards/classic-platform"
+        },
+        {
+          "id": "autosar-adaptive",
+          "title": "AUTOSAR Adaptive Platform",
+          "url": "https://www.autosar.org/standards/adaptive-platform"
+        },
+        {
+          "id": "autosar-foundation",
+          "title": "AUTOSAR Foundation",
+          "url": "https://www.autosar.org/standards/foundation"
+        }
+      ]
+    },
+    {
+      "id": "buildingsmart-repos",
+      "publisher": "buildingSMART",
+      "title": "buildingSMART repositories",
+      "parser": "github-org",
+      "org": "buildingSMART",
+      "url": "https://api.github.com/orgs/buildingSMART/repos?per_page=100&sort=pushed&type=public",
+      "note": "Public repositories under github.com/buildingSMART (IFC, IDS, BCF)."
+    },
+    {
+      "id": "gsf-repos",
+      "publisher": "Green Software Foundation",
+      "title": "Green Software Foundation repositories",
+      "parser": "github-org",
+      "org": "Green-Software-Foundation",
+      "url": "https://api.github.com/orgs/Green-Software-Foundation/repos?per_page=100&sort=pushed&type=public",
+      "note": "Public repositories under github.com/Green-Software-Foundation (SCI, Impact Framework)."
+    },
+    {
+      "id": "ghg-protocol-standards",
+      "publisher": "GHG Protocol",
+      "title": "GHG Protocol standards",
+      "parser": "html-links",
+      "url": "https://ghgprotocol.org/standards",
+      "linkPattern": "^https://ghgprotocol\\.org/[a-z0-9-]+-standard/?$",
+      "note": "Standards linked from ghgprotocol.org/standards."
+    },
+    {
+      "id": "efrag-static",
+      "publisher": "EFRAG",
+      "title": "European Sustainability Reporting Standards",
+      "parser": "static",
+      "url": "https://www.efrag.org/en/sustainability-reporting/esrs",
+      "note": "EFRAG ESRS sustainability reporting standards.",
+      "items": [
+        {
+          "id": "esrs-set-1",
+          "title": "ESRS Set 1 (Delegated Regulation (EU) 2023/2772)",
+          "url": "https://www.efrag.org/en/sustainability-reporting/esrs"
+        }
+      ]
     }
   ]
 }
