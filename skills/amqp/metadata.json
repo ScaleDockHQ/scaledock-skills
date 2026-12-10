@@ -1,9 +1,9 @@
 {
-  "version": "1.0.1",
+  "version": "1.1.0",
   "kind": "standard",
   "organization": "ScaleDock",
-  "date": "October 2026",
-  "abstract": "Covers AMQP. AMQP 1.0 is current. Requirements are quotes from the pinned text. SKILL.md holds the workflow; references split versions and the quoted requirements.",
+  "date": "December 2026",
+  "abstract": "Covers AMQP. AMQP 1.0 is current, with the OASIS WebSocket binding, connection uniqueness, and anonymous terminus companion specifications. Requirements are quotes from the pinned text. SKILL.md holds the workflow; references split versions and the quoted requirements.",
   "versions": [
     {
       "id": "amqp-1.0",
@@ -19,6 +19,27 @@
       "status": "OASIS Standard",
       "revision": "AMQP 1.0 overview, fetched 2026-10-06 (OASIS Standard, 2026-10-06)",
       "checked": "2026-10-06"
+    },
+    {
+      "title": "AMQP WebSocket Binding (WSB) Version 1.0",
+      "url": "https://docs.oasis-open.org/amqp-bindmap/amqp-wsb/v1.0/cs01/amqp-wsb-v1.0-cs01.html",
+      "status": "OASIS Committee Specification 01",
+      "revision": "amqp-wsb-v1.0-cs01 (2016-08-16)",
+      "checked": "2026-12-10"
+    },
+    {
+      "title": "AMQP Enforcing Connection Uniqueness Version 1.0",
+      "url": "https://docs.oasis-open.org/amqp/soleconn/v1.0/cs01/soleconn-v1.0-cs01.html",
+      "status": "OASIS Committee Specification 01",
+      "revision": "soleconn-v1.0-cs01 (2018-09-17)",
+      "checked": "2026-12-10"
+    },
+    {
+      "title": "Using the AMQP Anonymous Terminus for Message Routing Version 1.0",
+      "url": "https://docs.oasis-open.org/amqp/anonterm/v1.0/cs01/anonterm-v1.0-cs01.html",
+      "status": "OASIS Committee Specification 01",
+      "revision": "anonterm-v1.0-cs01 (2018-09-17)",
+      "checked": "2026-12-10"
     }
   ]
 }
