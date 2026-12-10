@@ -1,0 +1,53 @@
+{
+  "version": "1.0.0",
+  "kind": "standard",
+  "organization": "ScaleDock",
+  "date": "December 2026",
+  "abstract": "Covers the OASIS Digital Signature Service (DSS) family for remote digital signature creation, verification, asynchronous processing, and service metadata discovery. DSS Core 2.0 and DSS Metadata 1.0 are current; DSS Core 1.0 is supported. SKILL.md holds the workflow and core invariants; references split version lines and upgrades from normative requirements.",
+  "versions": [
+    {
+      "id": "dss-core-2.0",
+      "label": "DSS Core 2.0",
+      "status": "current",
+      "revision": "Committee Specification 02 (2019-12-11)",
+      "family": "core"
+    },
+    {
+      "id": "dss-md-1.0",
+      "label": "DSS Metadata 1.0",
+      "status": "current",
+      "revision": "Committee Specification 02 (2019-12-11)",
+      "family": "metadata"
+    },
+    {
+      "id": "dss-core-1.0",
+      "label": "DSS Core 1.0",
+      "status": "supported",
+      "revision": "OASIS Standard (2007-04-11)",
+      "family": "core"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Digital Signature Service Core Protocols, Elements, and Bindings Version 2.0",
+      "url": "https://docs.oasis-open.org/dss-x/dss-core/v2.0/cs02/dss-core-v2.0-cs02.html",
+      "status": "Committee Specification 02",
+      "revision": "2.0 CS02 (2019-12-11)",
+      "checked": "2026-12-10"
+    },
+    {
+      "title": "Digital Signature Service Metadata Version 1.0",
+      "url": "https://docs.oasis-open.org/dss-x/dss-md/v1.0/cs02/dss-md-v1.0-cs02.html",
+      "status": "Committee Specification 02",
+      "revision": "1.0 CS02 (2019-12-11)",
+      "checked": "2026-12-10"
+    },
+    {
+      "title": "Digital Signature Service Core Protocols, Elements, and Bindings Version 1.0",
+      "url": "https://docs.oasis-open.org/dss/v1.0/oasis-dss-core-spec-v1.0-os.html",
+      "status": "OASIS Standard",
+      "revision": "1.0 OS (2007-04-11)",
+      "checked": "2026-12-10"
+    }
+  ]
+}
