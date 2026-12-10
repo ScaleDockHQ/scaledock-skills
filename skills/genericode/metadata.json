@@ -1,0 +1,39 @@
+{
+  "version": "1.0.0",
+  "kind": "standard",
+  "organization": "ScaleDock",
+  "date": "December 2026",
+  "abstract": "Covers OASIS Code List Representation (genericode) 1.0 and Context/value association using genericode 1.0. Both genericode 1.0 (OASIS Standard, 31 January 2023) and Context/value association 1.0 (OASIS Committee Specification 01, 15 April 2010) are current in their respective families. SKILL.md holds the core invariants and workflow; references split version lines and normative requirements.",
+  "versions": [
+    {
+      "id": "genericode-1.0",
+      "label": "genericode 1.0",
+      "status": "current",
+      "revision": "OASIS Standard (2023-01-31)",
+      "family": "core"
+    },
+    {
+      "id": "cva-1.0",
+      "label": "Context/value association 1.0",
+      "status": "current",
+      "revision": "OASIS Committee Specification 01 (2010-04-15)",
+      "family": "cva"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Code List Representation (genericode) Version 1.0",
+      "url": "https://docs.oasis-open.org/codelist/genericode/v1.0/os/genericode-v1.0-os.html",
+      "status": "OASIS Standard",
+      "revision": "1.0 (2023-01-31)",
+      "checked": "2026-12-10"
+    },
+    {
+      "title": "Context/value association using genericode 1.0",
+      "url": "https://docs.oasis-open.org/codelist/cs01-ContextValueAssociation-1.0/doc/context-value-association.html",
+      "status": "OASIS Committee Specification 01",
+      "revision": "1.0 CS01 (2010-04-15)",
+      "checked": "2026-12-10"
+    }
+  ]
+}
