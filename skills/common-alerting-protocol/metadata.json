@@ -1,0 +1,44 @@
+{
+  "version": "1.0.0",
+  "kind": "standard",
+  "organization": "ScaleDock",
+  "date": "December 2026",
+  "abstract": "Covers the OASIS Common Alerting Protocol (CAP) XML format for all-hazard emergency alerts and public warnings. CAP 1.2 (OASIS Standard, 2010-07-01) is current; CAP 1.1 (OASIS Standard with Approved Errata, 2007-10-02) is legacy for reading and upgrading only. SKILL.md holds the workflow and core invariants; references split version guidance and normative requirements from the pinned specification text.",
+  "versions": [
+    {
+      "id": "1.2",
+      "label": "CAP 1.2",
+      "status": "current",
+      "revision": "OASIS Standard (2010-07-01)"
+    },
+    {
+      "id": "1.1",
+      "label": "CAP 1.1",
+      "status": "legacy",
+      "revision": "OASIS Standard (2005-10-01), Approved Errata (2007-10-02)"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Common Alerting Protocol Version 1.2",
+      "url": "https://docs.oasis-open.org/emergency/cap/v1.2/CAP-v1.2-os.html",
+      "status": "OASIS Standard",
+      "revision": "Version 1.2 (2010-07-01)",
+      "checked": "2026-12-10"
+    },
+    {
+      "title": "Common Alerting Protocol Version 1.2 XML Schema",
+      "url": "https://docs.oasis-open.org/emergency/cap/v1.2/CAP-v1.2.xsd",
+      "status": "OASIS Standard",
+      "revision": "Version 1.2 (2010-07-01)",
+      "checked": "2026-12-10"
+    },
+    {
+      "title": "Common Alerting Protocol Version 1.1 Approved Errata",
+      "url": "https://docs.oasis-open.org/emergency/cap/v1.1/errata/approved/CAP-v1.1-errata.html",
+      "status": "OASIS Standard",
+      "revision": "Version 1.1 Approved Errata (2007-10-02)",
+      "checked": "2026-12-10"
+    }
+  ]
+}
