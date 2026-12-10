@@ -158,7 +158,7 @@ export function tokensFromUrl(url) {
     }
   }
 
-  for (const match of clean.matchAll(/CELEX(?::|%3A)([0-9A-Z]+)/gi)) {
+  for (const match of clean.matchAll(/celex(?::|%3A|\/)([0-9A-Z]+)/gi)) {
     tokens.add(`celex:${match[1].toLowerCase()}`);
   }
 
@@ -203,13 +203,17 @@ async function mapPool(items, fn) {
 }
 
 async function fetchText(url, accept) {
+  const headers = {
+    "user-agent": USER_AGENT,
+    accept: accept ?? "*/*",
+  };
+  if (url.startsWith("https://api.github.com/") && process.env.GITHUB_TOKEN) {
+    headers.authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
+  }
   const response = await fetch(url, {
     redirect: "follow",
     signal: AbortSignal.timeout(TIMEOUT_MS),
-    headers: {
-      "user-agent": USER_AGENT,
-      accept: accept ?? "*/*",
-    },
+    headers,
   });
   if (!response.ok) throw new Error(`HTTP ${response.status}`);
   return { text: await response.text(), url: response.url };
@@ -942,9 +946,17 @@ async function loadCatalog(entries, failures) {
   const loaded = await mapPool(entries, async (entry) => {
     try {
       const rows = await parseCatalogEntry(entry);
+      if (rows.length === 0) {
+        fail(
+          failures,
+          entry.publisher,
+          entry.url ?? entry.id,
+          "0 rows matched",
+        );
+      }
       return { id: entry.id, rows };
     } catch (error) {
-      fail(failures, entry.publisher, entry.url, error);
+      fail(failures, entry.publisher, entry.url ?? entry.id, error);
       return { id: entry.id, rows: [] };
     }
   });

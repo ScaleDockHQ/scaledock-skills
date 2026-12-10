@@ -116,20 +116,20 @@
     {
       "id": "etsi-standards",
       "publisher": "ETSI",
-      "title": "ETSI standards",
+      "title": "ETSI EN series",
       "parser": "html-links",
-      "url": "https://www.etsi.org/standards",
-      "linkPattern": "etsi\\.org/deliver/",
-      "note": "Deliverable links on the standards page. The page is mostly a search application."
+      "url": "https://www.etsi.org/deliver/etsi_en/",
+      "linkPattern": "/deliver/etsi_en/[0-9]+_[0-9]+/?$",
+      "note": "ETSI EN deliverable series directories."
     },
     {
       "id": "eur-lex",
       "publisher": "EUR-Lex",
-      "title": "EUR-Lex legislation directory",
+      "title": "EU digital policies and legislation",
       "parser": "html-links",
-      "url": "https://eur-lex.europa.eu/browse/directories/legislation.html",
-      "linkPattern": "CELEX(?::|%3A)[0-9A-Z]+",
-      "note": "CELEX links on the legislation directory page."
+      "url": "https://digital-strategy.ec.europa.eu/en/policies",
+      "linkPattern": "^https://digital-strategy\\.ec\\.europa\\.eu/en/policies/[a-z0-9-]+/?$",
+      "note": "Digital policy and legislation pages on digital-strategy.ec.europa.eu (eur-lex.europa.eu blocks automated requests)."
     },
     {
       "id": "1edtech-standards",
@@ -145,9 +145,9 @@
       "publisher": "GS1",
       "title": "GS1 standards",
       "parser": "html-links",
-      "url": "https://www.gs1.org/standards",
-      "linkPattern": "gs1\\.org/standards/",
-      "note": "Standard pages linked from the GS1 standards index."
+      "url": "https://ref.gs1.org/standards/",
+      "linkPattern": "^https://ref\\.gs1\\.org/standards/[a-z0-9-]+/?$",
+      "note": "Standard pages linked from ref.gs1.org/standards/."
     },
     {
       "id": "omg-specs",
