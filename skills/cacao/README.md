@@ -28,6 +28,7 @@ Then ask the agent to apply CACAO.
 The skill was written from these sources, pinned in `metadata.json`:
 
 - [CACAO 2.0](https://docs.oasis-open.org/cacao/security-playbooks/v2.0/security-playbooks-v2.0.html): OASIS Standard, CACAO Security Playbooks 2.0, fetched 2026-10-06 (OASIS Standard, 2026-10-06).
+- [CACAO Layout Extension 1.0](https://docs.oasis-open.org/cacao/layout-extension/v1.0/cs01/layout-extension-v1.0-cs01.html): OASIS Committee Specification 01, 04 April 2024.
 
 ## License
 

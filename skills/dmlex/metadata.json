@@ -1,0 +1,24 @@
+{
+  "version": "1.0.0",
+  "kind": "standard",
+  "organization": "ScaleDock",
+  "date": "December 2026",
+  "abstract": "Covers the OASIS Data Model for Lexicography (DMLex) Version 1.0 standard (OASIS Standard, 29 April 2025). DMLex 1.0 is the sole current line. SKILL.md holds the workflow and core invariants; references split version status and normative requirements by section.",
+  "versions": [
+    {
+      "id": "dmlex-1.0",
+      "label": "DMLex 1.0",
+      "status": "current",
+      "revision": "OASIS Standard (29 April 2025)"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Data Model for Lexicography (DMLex) Version 1.0",
+      "url": "https://docs.oasis-open.org/lexidma/dmlex/v1.0/os/dmlex-v1.0-os.html",
+      "status": "OASIS Standard",
+      "revision": "DMLex 1.0, OASIS Standard (29 April 2025)",
+      "checked": "2026-12-10"
+    }
+  ]
+}

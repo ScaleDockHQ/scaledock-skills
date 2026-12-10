@@ -1,0 +1,50 @@
+{
+  "version": "1.0.0",
+  "kind": "standard",
+  "organization": "ScaleDock",
+  "date": "December 2026",
+  "abstract": "Covers the OASIS DocBook XML schema specification. DocBook 5.2 (OASIS Standard, 2024-02-06) is current, DocBook 5.1 (OASIS Standard, 2016-11-22) is supported, and DocBook 5.0 (OASIS Standard, 2009-11-01) is legacy. SKILL.md holds the workflow and invariants; references split version lines and upgrades from normative requirements.",
+  "versions": [
+    {
+      "id": "docbook-5.2",
+      "label": "DocBook 5.2",
+      "status": "current",
+      "revision": "OASIS Standard, 2024-02-06"
+    },
+    {
+      "id": "docbook-5.1",
+      "label": "DocBook 5.1",
+      "status": "supported",
+      "revision": "OASIS Standard, 2016-11-22"
+    },
+    {
+      "id": "docbook-5.0",
+      "label": "DocBook 5.0",
+      "status": "legacy",
+      "revision": "OASIS Standard, 2009-11-01"
+    }
+  ],
+  "sources": [
+    {
+      "title": "The DocBook Schema Version 5.2",
+      "url": "https://docs.oasis-open.org/docbook/docbook/v5.2/os/docbook-v5.2-os.html",
+      "status": "OASIS Standard",
+      "revision": "06 February 2024",
+      "checked": "2026-12-10"
+    },
+    {
+      "title": "DocBook Version 5.1",
+      "url": "https://docs.oasis-open.org/docbook/docbook/v5.1/os/docbook-v5.1-os.html",
+      "status": "OASIS Standard",
+      "revision": "22 November 2016",
+      "checked": "2026-12-10"
+    },
+    {
+      "title": "The DocBook Schema Version 5.0",
+      "url": "https://docs.oasis-open.org/docbook/specs/docbook-5.0-spec-os.html",
+      "status": "OASIS Standard",
+      "revision": "01 November 2009",
+      "checked": "2026-12-10"
+    }
+  ]
+}

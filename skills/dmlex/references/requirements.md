@@ -1,0 +1,54 @@
+# Requirements from DMLex 1.0
+
+Normative requirements extracted from [Data Model for Lexicography (DMLex) Version 1.0](https://docs.oasis-open.org/lexidma/dmlex/v1.0/os/dmlex-v1.0-os.html) (OASIS Standard, 29 April 2025), checked 2026-12-10. Section numbers cite the published HTML specification.
+
+## Conformance and agent roles (§ 1.4, § 2)
+
+- **Key words** (Front matter): `MUST`, `MUST NOT`, `REQUIRED`, `SHALL`, `SHALL NOT`, `SHOULD`, `SHOULD NOT`, `RECOMMENDED`, `MAY`, and `OPTIONAL` follow BCP 14 (RFC 2119 and RFC 8174) when in all capitals.
+- **Schema precedence** (Status): Machine-readable declarative validation artifacts (XML, JSON, RDF schemas) are provided in separate plain-text files; in case of discrepancy between a plain-text file and prose narrative, the plain-text file prevails.
+- **Instance conformance** (§ 2): Conformant DMLex Instances MUST be well formed and valid according to one of the four normative DMLex Serialization Specifications (XML, JSON, RDF, or relational database). An instance cannot be conformant without conforming to a specific serialization.
+- **Custom extensions** (§ 2): DMLex Instances MAY contain custom extensions only if they do not provide features or parts of features already provided by DMLex Core or any DMLex Module. Extensions MUST be serialized conformantly and compatibly with the chosen DMLex Serialization Specification.
+- **Extension preservation** (§ 2): Agents processing conformant DMLex Instances are not REQUIRED to understand non-DMLex objects or attributes, but conformant applications SHOULD preserve existing custom extensions unless their containing objects are removed by DMLex or extension processing requirements.
+- **Writer conformance** (§ 2): DMLex Writers (including Creator, Modifier, and Enricher Agents) MUST create conformant DMLex Instances.
+- **Processing requirements** (§ 2): All Agents MUST comply with Processing Requirements targeting all or unspecified Agents; specialized Agents (Creator, Writer, Modifier, Enricher) MUST additionally comply with Processing Requirements targeting their specific role.
+- **Same-serialization exchange** (§ 2): A conformant DMLex application MUST accept DMLex Instances Created, Modified, or Enriched by another application if they conform to the same DMLex Serialization Specification and comply with all relevant Processing Requirements. Cross-serialization exchange is out of scope of DMLex 1.0.
+- **Enriching and Modifying** (§ 1.4): Enriching MAY happen at Creation time; DMLex Instances MAY be Modified and Enriched simultaneously, within the same serialization.
+
+## Metamodel, trees, and uniqueness (§ 1.1–§ 1.3.5)
+
+- **Modular structure** (§ 1.1): DMLex consists of a REQUIRED Core and five OPTIONAL modules (Crosslingual, Controlled Values, Linking, Annotation, Etymology).
+- **Object types** (§ 1.3.1): Every object in a DMLex-conformant dataset must be an instance of a defined object type. Object type names are globally unique across Core and all modules.
+- **Normalised strings** (§ 1.3.2): A normalised string contains no newlines, does not start or end with whitespace, contains no block of ASCII whitespace longer than a single space, and is non-empty. Other literal types: number, non-negative integer, boolean, URI, IETF language code, IRI, and closed list of possible values.
+- **Tree constraints** (§ 1.3.3): Every object has at most one parent, and tree structures are non-recursive (an object can never be an ancestor of another object of the same type).
+- **Relational structures** (§ 1.3.4): Cross-references, subentries, subsenses, and variants are modelled as non-tree `relation` objects (Linking Module) rather than recursive trees.
+- **Unique identifiers** (§ 1.3.5): Properties marked UNIQUE must be unique within the scope of their parent object type (or as an ordered tuple when multiple properties are marked UNIQUE). When all unique properties are missing, `listingOrder` MUST be used to verify uniqueness.
+
+## DMLex Core (§ 3)
+
+- **Optional roots** (§ 3.1): In serializations with top-level/root objects (XML, JSON, NVH), both `lexicographicResource` and `entry` can serve as roots.
+- **Fragment identification** (§ 3.2, § 3.2.1): Incomplete parts are valid fragments if their complete source object can be identified via unique parent-child properties or serialization-specific addressing (XPath, JMESPath). DMLex fragment identification strings are RECOMMENDED (not REQUIRED): every fragment SHOULD be assigned `<lexicographicResource.uri without protocol>/objectTypeName/objectID/...` with escaping order `\` -> `\\`, `~` -> `\~`, `_` -> `\_`, `0` -> `\0`, then RFC 3986 percent-encoding of characters outside RFC 3987 `iunreserved`, joining multi-value IDs with `_`, multi-property IDs with `~`, representing empty values as `0`, and appending `listingOrder` only when multiple sibling objects have all-zero IDs (§ 3.2.1.1).
+- **`lexicographicResource`** (§ 3.3): `langCode` REQUIRED (1, IETF language code); `title` OPTIONAL (0..1); `uri` OPTIONAL (0..1); `entry` OPTIONAL (0..*). All headwords, definitions, and examples in Core are in `langCode`.
+- **`entry`** (§ 3.4): Property of `lexicographicResource`. `headword` REQUIRED (1, UNIQUE, normalised string — only one headword per entry); `partOfSpeech` OPTIONAL (0.._, UNIQUE); `homographNumber` OPTIONAL (0..1, UNIQUE, number); `label`, `pronunciation`, `inflectedForm`, `sense` OPTIONAL (0.._). Entries have no explicit `listingOrder`.
+- **`partOfSpeech`** (§ 3.5): Property of `entry`. `tag` REQUIRED (1, UNIQUE, normalised string); `listingOrder` REQUIRED (1, number; may be implicit in serialization).
+- **`inflectedForm`** (§ 3.6): Property of `entry`. `text` REQUIRED (1, UNIQUE); `tag` OPTIONAL (0..1, UNIQUE); `label` OPTIONAL (0.._); `pronunciation` OPTIONAL (0.._); `listingOrder` REQUIRED (1). Models inflectional morphology (derivational morphology uses separate entries linked via Linking Module).
+- **`sense`** (§ 3.7): Property of `entry`. `listingOrder` REQUIRED (1); `indicator` OPTIONAL (0..1, UNIQUE); `definition` OPTIONAL (0.._, UNIQUE); `label`, `example` OPTIONAL (0.._). Morphological properties are not permitted at sense level.
+- **`definition`** (§ 3.8): Property of `sense`. `text` REQUIRED (1, UNIQUE); `definitionType` OPTIONAL (0..1); `listingOrder` REQUIRED (1).
+- **`label`** (§ 3.9): Property of `entry`, `sense`, `inflectedForm`, `pronunciation`, or `example`. `tag` REQUIRED (1, UNIQUE); `listingOrder` REQUIRED (1). Scope is strictly its parent object (a sense label does not apply to linked subsenses).
+- **`pronunciation`** (§ 3.10): Property of `entry` or `inflectedForm`. Requires at least one of `soundFile` (0..1, UNIQUE, IRI) or `transcription` (0.._, UNIQUE); `listingOrder` REQUIRED (1); `label` OPTIONAL (0.._).
+- **`transcription`** (§ 3.11): Property of `pronunciation`. `text` REQUIRED (1, UNIQUE); `scheme` OPTIONAL (0..1, IETF language tag, e.g. `en-fonipa`); `listingOrder` REQUIRED (1).
+- **`example`** (§ 3.12): Property of `sense`. `text` REQUIRED (1, UNIQUE); `sourceIdentity`, `sourceElaboration` OPTIONAL (0..1); `soundFile` OPTIONAL (0..1, IRI); `label` OPTIONAL (0..*); `listingOrder` REQUIRED (1).
+
+## Optional modules (§ 4)
+
+- **Crosslingual Module** (§ 4.1): Extends `lexicographicResource` with `translationLanguage` REQUIRED (1..*, each having `langCode` REQUIRED/UNIQUE and `listingOrder` REQUIRED, which outranks per-object translation order). Extends `sense` with `headwordTranslation` and `headwordExplanation`, and `example` with `exampleTranslation`; `langCode` on those objects is OPTIONAL when only one `translationLanguage` exists and REQUIRED (1) otherwise (§ 4.1.4, § 4.1.5, § 4.1.7).
+- **Controlled Values Module** (§ 4.2): Extends `lexicographicResource` with optional tag inventories (`definitionTypeTag`, `inflectedFormTag`, `labelTag`, `labelTypeTag`, `partOfSpeechTag`, `sourceIdentityTag`, `transcriptionSchemeTag`) and `sameAs` (`uri` REQUIRED) for mapping to external ontologies. Enforcing controlled values as constraints is OPTIONAL (§ 4.2).
+- **Linking Module** (§ 4.3): Extends `lexicographicResource` with `relation` (`type` REQUIRED; `member` REQUIRED, 2..*, each with `ref` REQUIRED referencing an `entry`, `sense`, or `collocateMarker`) and `relationType` (`type` REQUIRED, `scopeRestriction` REQUIRED, optional `memberType`).
+- **Annotation Module** (§ 4.4): Adds inline or stand-off substring markers: `placeholderMarker` (on `entry` and `headwordTranslation`), `headwordMarker`, and `collocateMarker` (on `definition`, `example`, `exampleTranslation`). In stand-off serializations (JSON, RDF, RDB), `startIndex` and `endIndex` are REQUIRED non-negative integers and UNIQUE (§ 4.4.3, § 4.4.7, § 4.4.8).
+- **Etymology Module** (§ 4.5): Extends `entry` with `etymology` (multiple `etymology` objects represent alternative hypotheses; requires at least one of `description` or `etymon`, plus `listingOrder`). Each `etymon` requires one or more `etymonUnit` objects (`langCode` REQUIRED, `text` REQUIRED). Extends `lexicographicResource` with optional `etymonType` and `etymonLanguage`.
+
+## Required serializations (§ 5)
+
+- **XML serialization** (§ 5.1): Valid exchange documents have `<lexicographicResource>`, `<entry>`, or an arbitrary document element concatenating one (and only one) of those two element types. In elements disallowing text, whitespace is insignificant; in elements allowing text, readers strip leading/trailing whitespace and collapse internal whitespace runs to a single space (§ 5.1.2). Child elements MUST appear in specification order, except inline Annotation markers (`<placeholderMarker>`, `<headwordMarker>`, `<collocateMarker>`) which may appear in any order (§ 5.1.3).
+- **JSON serialization** (§ 5.2): Valid exchange files contain a `lexicographicResource` object, an `entry` object, or a JSON Lines concatenation of one (and only one) of those two types. Array-valued properties use plural member names (`entries`, `partsOfSpeech`, `labels`, `senses`, etc.); scalar or single-object properties use singular names (§ 5.2.1).
+- **RDF serialization** (§ 5.3): Uses vocabulary namespace `https://docs.oasis-open.org/lexidma/dmlex/v1.0/schemas/RDF/dmlex.ttl#` with RDFS/OWL axioms linking to OntoLex-Lemon (`lime:Lexicon`, `ontolex:LexicalEntry`, `ontolex:evokes`, etc.). Classes use UpperCamelCase and properties use lowerCamelCase; entity URIs serve as IDs; `dmlex:listingOrder` uses `xsd:nonNegativeInteger` starting from 1; `owl:sameAs` replaces `sameAs`; module-only cardinality constraints are omitted for open-world Web publishing (§ 5.3.1).
+- **Relational database serialization** (§ 5.4): Uses ISO SQL tables, primary keys, and foreign keys. `lexicographicResource` maps to `lexicographicResources` (optional if the database stores only one lexicographic resource, § 5.4.3.1); multi-arity objects map to tables and `(0..1)`/`(1..1)` properties map to columns (§ 5.4.1).

@@ -1,17 +1,17 @@
 ---
 name: ubl
 description: >-
-  UBL 2.4: exchange business documents such as orders and invoices in OASIS Universal Business Language XML. Covers UBL 2.4. Use when exchanging business documents. Triggers: UBL, Universal Business Language.
+  UBL 2.5: exchange business documents such as orders and invoices in OASIS Universal Business Language XML. Covers UBL 2.5 and UBL 2.4. Use when exchanging business documents. Triggers: UBL, Universal Business Language.
 license: MIT
 metadata:
   author: ScaleDockHQ
-  version: "1.0.1"
+  version: "1.1.0"
   kind: standard
 ---
 
 # UBL
 
-This stage: https://docs.oasis-open.org/ubl/os-UBL-2.4/UBL-2.4.html https://docs.oasis-open.org/ubl/os-UBL-2.4/UBL-2.4.pdf https://docs.oasis-open.org/ubl/os-UBL-2.4/UBL-2.4.xml
+This stage: https://docs.oasis-open.org/ubl/os-UBL-2.5/UBL-2.5.html
 
 The publisher of the pinned text is named in [Sources](#sources). With this skill the agent applies that text: when exchanging business documents.
 
@@ -20,7 +20,7 @@ The publisher of the pinned text is named in [Sources](#sources). With this skil
 ## Inputs (fill in, or ask before starting)
 
 - Role: producer or consumer of this specification.
-- Target version: UBL 2.4 (default). See [`references/versions.md`](references/versions.md).
+- Target version: UBL 2.5 (default) or UBL 2.4 (supported). See [`references/versions.md`](references/versions.md).
 - Revision: the pinned revision in [Sources](#sources), unless the user names another.
 - Sources: when refreshing this skill, re-read every URL in [Sources](#sources) and check the publisher index for a newer revision or version line.
 
@@ -66,4 +66,5 @@ Install related spec skills by name with `npx skills add ScaleDockHQ/scaledock-s
 
 Status uses the publishing body's own maturity term. Checked is the date the source was last read.
 
+- [UBL 2.5](https://docs.oasis-open.org/ubl/os-UBL-2.5/UBL-2.5.html): OASIS Standard, UBL 2.5 (12 August 2026), checked 2026-12-10.
 - [UBL 2.4](https://docs.oasis-open.org/ubl/os-UBL-2.4/UBL-2.4.html): OASIS Standard, UBL 2.4, fetched 2026-10-06 (OASIS Standard, 2026-10-06), checked 2026-10-06.

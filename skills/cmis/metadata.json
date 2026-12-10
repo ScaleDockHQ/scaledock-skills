@@ -1,0 +1,44 @@
+{
+  "version": "1.0.0",
+  "kind": "standard",
+  "organization": "ScaleDock",
+  "date": "December 2026",
+  "abstract": "Covers the OASIS Content Management Interoperability Services (CMIS) specification. CMIS 1.1 (incorporating Approved Errata 01) is current; CMIS 1.0 is legacy for reading and upgrading from. SKILL.md holds the invariants and workflow; references split version lines and normative requirements.",
+  "versions": [
+    {
+      "id": "cmis-1.1",
+      "label": "CMIS 1.1",
+      "status": "current",
+      "revision": "OASIS Standard Incorporating Approved Errata 01 (2015-09-19)"
+    },
+    {
+      "id": "cmis-1.0",
+      "label": "CMIS 1.0",
+      "status": "legacy",
+      "revision": "OASIS Standard (2010-05-01)"
+    }
+  ],
+  "sources": [
+    {
+      "title": "CMIS 1.1 Plus Errata 01",
+      "url": "https://docs.oasis-open.org/cmis/CMIS/v1.1/errata01/os/CMIS-v1.1-errata01-os-complete.html",
+      "status": "OASIS Standard Incorporating Approved Errata 01",
+      "revision": "1.1 Plus Errata 01 (2015-09-19)",
+      "checked": "2026-12-10"
+    },
+    {
+      "title": "CMIS 1.1",
+      "url": "https://docs.oasis-open.org/cmis/CMIS/v1.1/os/CMIS-v1.1-os.html",
+      "status": "OASIS Standard",
+      "revision": "1.1 (2013-05-23)",
+      "checked": "2026-12-10"
+    },
+    {
+      "title": "CMIS 1.0",
+      "url": "https://docs.oasis-open.org/cmis/CMIS/v1.0/os/cmis-spec-v1.0.html",
+      "status": "OASIS Standard",
+      "revision": "1.0 (2010-05-01)",
+      "checked": "2026-12-10"
+    }
+  ]
+}

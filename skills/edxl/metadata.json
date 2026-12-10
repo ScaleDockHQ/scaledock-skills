@@ -1,0 +1,67 @@
+{
+  "version": "1.0.0",
+  "kind": "standard",
+  "organization": "ScaleDock",
+  "date": "December 2026",
+  "abstract": "Covers the OASIS Emergency Data Exchange Language (EDXL) messaging suite: EDXL-DE 2.0 for payload distribution, EDXL-SitRep 1.0 for situation reporting, EDXL-HAVE 2.0 for hospital availability exchange, and EDXL-TEP 1.1 for emergency patient tracking. Each specification family pins its current Committee Specification 02 text. SKILL.md holds the core invariants and workflow; references split version lines and normative requirements.",
+  "versions": [
+    {
+      "id": "edxl-de-2.0",
+      "label": "EDXL-DE 2.0",
+      "status": "current",
+      "revision": "Committee Specification 02 (2013-09-19)",
+      "family": "de"
+    },
+    {
+      "id": "edxl-sitrep-1.0",
+      "label": "EDXL-SitRep 1.0",
+      "status": "current",
+      "revision": "Committee Specification 02 (2016-10-06)",
+      "family": "sitrep"
+    },
+    {
+      "id": "edxl-have-2.0",
+      "label": "EDXL-HAVE 2.0",
+      "status": "current",
+      "revision": "Committee Specification 02 (2019-03-18)",
+      "family": "have"
+    },
+    {
+      "id": "edxl-tep-1.1",
+      "label": "EDXL-TEP 1.1",
+      "status": "current",
+      "revision": "Committee Specification 02 (2018-09-21)",
+      "family": "tep"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Emergency Data Exchange Language (EDXL) Distribution Element Version 2.0",
+      "url": "https://docs.oasis-open.org/emergency/edxl-de/v2.0/cs02/edxl-de-v2.0-cs02.html",
+      "status": "Committee Specification 02",
+      "revision": "2.0 CS02 (2013-09-19)",
+      "checked": "2026-12-10"
+    },
+    {
+      "title": "Emergency Data Exchange Language Situation Reporting (EDXL-SitRep) Version 1.0",
+      "url": "https://docs.oasis-open.org/emergency/edxl-sitrep/v1.0/cs02/edxl-sitrep-v1.0-cs02.html",
+      "status": "Committee Specification 02",
+      "revision": "1.0 CS02 (2016-10-06)",
+      "checked": "2026-12-10"
+    },
+    {
+      "title": "Emergency Data Exchange Language (EDXL) Hospital AVailability Exchange (HAVE) Version 2.0",
+      "url": "https://docs.oasis-open.org/emergency/edxl-have/v2.0/cs02/edxl-have-v2.0-cs02.html",
+      "status": "Committee Specification 02",
+      "revision": "2.0 CS02 (2019-03-18)",
+      "checked": "2026-12-10"
+    },
+    {
+      "title": "Emergency Data Exchange Language (EDXL) Tracking of Emergency Patients (TEP) Version 1.1",
+      "url": "https://docs.oasis-open.org/emergency/edxl-tep/v1.1/cs02/edxl-tep-v1.1-cs02.html",
+      "status": "Committee Specification 02",
+      "revision": "1.1 CS02 (2018-09-21)",
+      "checked": "2026-12-10"
+    }
+  ]
+}

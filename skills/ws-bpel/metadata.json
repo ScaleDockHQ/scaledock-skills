@@ -1,0 +1,39 @@
+{
+  "version": "1.0.0",
+  "kind": "standard",
+  "organization": "ScaleDock",
+  "date": "December 2026",
+  "abstract": "Covers OASIS WS-BPEL 2.0 (executable and abstract business processes over Web Services) and the BPEL4People 1.1 extension for human interactions. WS-BPEL 2.0 (OASIS Standard, 11 April 2007) and BPEL4People 1.1 (Committee Specification 01, 17 August 2010) are current in their respective families. SKILL.md holds the core invariants and workflow; references split version lines and normative requirements from the pinned specifications.",
+  "versions": [
+    {
+      "id": "ws-bpel-2.0",
+      "label": "WS-BPEL 2.0",
+      "status": "current",
+      "revision": "OASIS Standard (11 April 2007)",
+      "family": "core"
+    },
+    {
+      "id": "bpel4people-1.1",
+      "label": "BPEL4People 1.1",
+      "status": "current",
+      "revision": "Committee Specification 01 (17 August 2010)",
+      "family": "bpel4people"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Web Services Business Process Execution Language (WS-BPEL) Version 2.0",
+      "url": "https://docs.oasis-open.org/wsbpel/2.0/OS/wsbpel-v2.0-OS.html",
+      "status": "OASIS Standard",
+      "revision": "Version 2.0, OASIS Standard (11 April 2007)",
+      "checked": "2026-12-10"
+    },
+    {
+      "title": "OASIS WS-BPEL Extension for People (BPEL4People) Specification Version 1.1",
+      "url": "https://docs.oasis-open.org/bpel4people/bpel4people-1.1.html",
+      "status": "Committee Specification",
+      "revision": "Version 1.1, Committee Specification 01 (17 August 2010)",
+      "checked": "2026-12-10"
+    }
+  ]
+}

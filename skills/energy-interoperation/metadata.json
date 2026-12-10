@@ -1,0 +1,95 @@
+{
+  "version": "1.0.0",
+  "kind": "standard",
+  "organization": "ScaleDock",
+  "date": "December 2026",
+  "abstract": "Covers the OASIS Energy Interoperation specification suite: Energy Interoperation 1.0 (OASIS Standard), Energy Interoperation Common Transactive Services (CTS) 1.0 (CS01), EMIX 1.0 (CS02), WS-Calendar 1.0 (CS01), WS-Calendar PIM 1.0 (CS02), and Schedule Signals and Streams 1.0 (CS01). SKILL.md holds the workflow and core invariants; references split version lines and normative requirements extracted from the pinned texts.",
+  "versions": [
+    {
+      "id": "ei-1.0",
+      "label": "Energy Interoperation 1.0",
+      "status": "current",
+      "revision": "OASIS Standard (11 June 2014)",
+      "family": "ei"
+    },
+    {
+      "id": "ei-cts-1.0",
+      "label": "Energy Interoperation CTS 1.0",
+      "status": "current",
+      "revision": "Committee Specification 01 (2 September 2025)",
+      "family": "ei-cts"
+    },
+    {
+      "id": "emix-1.0",
+      "label": "EMIX 1.0",
+      "status": "current",
+      "revision": "Committee Specification 02 (11 January 2012)",
+      "family": "emix"
+    },
+    {
+      "id": "ws-calendar-1.0",
+      "label": "WS-Calendar 1.0",
+      "status": "current",
+      "revision": "Committee Specification 01 (30 July 2011)",
+      "family": "ws-calendar"
+    },
+    {
+      "id": "ws-calendar-pim-1.0",
+      "label": "WS-Calendar PIM 1.0",
+      "status": "current",
+      "revision": "Committee Specification 02 (21 August 2015)",
+      "family": "ws-calendar-pim"
+    },
+    {
+      "id": "ws-calendar-streams-1.0",
+      "label": "Schedule Signals and Streams 1.0",
+      "status": "current",
+      "revision": "Committee Specification 01 (18 September 2016)",
+      "family": "ws-calendar-streams"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Energy Interoperation Version 1.0",
+      "url": "https://docs.oasis-open.org/energyinterop/ei/v1.0/os/energyinterop-v1.0-os.html",
+      "status": "OASIS Standard",
+      "revision": "OASIS Standard (11 June 2014)",
+      "checked": "2026-12-10"
+    },
+    {
+      "title": "Energy Interoperation Common Transactive Services (CTS) Version 1.0",
+      "url": "https://docs.oasis-open.org/energyinterop/ei-cts/v1.0/cs01/ei-cts-v1.0-cs01.html",
+      "status": "Committee Specification 01",
+      "revision": "Committee Specification 01 (2 September 2025)",
+      "checked": "2026-12-10"
+    },
+    {
+      "title": "Energy Market Information Exchange (EMIX) Version 1.0",
+      "url": "https://docs.oasis-open.org/emix/emix/v1.0/cs02/emix-v1.0-cs02.html",
+      "status": "Committee Specification 02",
+      "revision": "Committee Specification 02 (11 January 2012)",
+      "checked": "2026-12-10"
+    },
+    {
+      "title": "WS-Calendar Version 1.0",
+      "url": "https://docs.oasis-open.org/ws-calendar/ws-calendar-spec/v1.0/cs01/ws-calendar-spec-v1.0-cs01.html",
+      "status": "Committee Specification 01",
+      "revision": "Committee Specification 01 (30 July 2011)",
+      "checked": "2026-12-10"
+    },
+    {
+      "title": "WS-Calendar Platform Independent Model (PIM) Version 1.0",
+      "url": "https://docs.oasis-open.org/ws-calendar/ws-calendar-pim/v1.0/cs02/ws-calendar-pim-v1.0-cs02.html",
+      "status": "Committee Specification 02",
+      "revision": "Committee Specification 02 (21 August 2015)",
+      "checked": "2026-12-10"
+    },
+    {
+      "title": "Schedule Signals and Streams Version 1.0",
+      "url": "https://docs.oasis-open.org/ws-calendar/streams/v1.0/cs01/streams-v1.0-cs01.html",
+      "status": "Committee Specification 01",
+      "revision": "Committee Specification 01 (18 September 2016)",
+      "checked": "2026-12-10"
+    }
+  ]
+}

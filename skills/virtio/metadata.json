@@ -1,0 +1,63 @@
+{
+  "version": "1.0.0",
+  "kind": "standard",
+  "organization": "ScaleDock",
+  "date": "December 2026",
+  "abstract": "Covers the OASIS Virtual I/O Device (VIRTIO) specification for paravirtualized devices, drivers, virtqueues, and PCI, MMIO, and Channel I/O transports. VIRTIO 1.4 is current, VIRTIO 1.2 and VIRTIO 1.1 are supported, and VIRTIO 1.0 is legacy. SKILL.md holds the workflow and core invariants; references split version lines and upgrades from normative requirements.",
+  "versions": [
+    {
+      "id": "virtio-1.4",
+      "label": "VIRTIO 1.4",
+      "status": "current",
+      "revision": "Committee Specification 01 (2026-04-08)"
+    },
+    {
+      "id": "virtio-1.2",
+      "label": "VIRTIO 1.2",
+      "status": "supported",
+      "revision": "Committee Specification 01 (2022-07-01)"
+    },
+    {
+      "id": "virtio-1.1",
+      "label": "VIRTIO 1.1",
+      "status": "supported",
+      "revision": "Committee Specification 01 (2019-04-11)"
+    },
+    {
+      "id": "virtio-1.0",
+      "label": "VIRTIO 1.0",
+      "status": "legacy",
+      "revision": "Committee Specification 04 (2016-03-03)"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Virtual I/O Device (VIRTIO) Version 1.4",
+      "url": "https://docs.oasis-open.org/virtio/virtio/v1.4/cs01/virtio-v1.4-cs01.html",
+      "status": "Committee Specification 01",
+      "revision": "1.4 CS01 (2026-04-08)",
+      "checked": "2026-12-10"
+    },
+    {
+      "title": "Virtual I/O Device (VIRTIO) Version 1.2",
+      "url": "https://docs.oasis-open.org/virtio/virtio/v1.2/cs01/virtio-v1.2-cs01.html",
+      "status": "Committee Specification 01",
+      "revision": "1.2 CS01 (2022-07-01)",
+      "checked": "2026-12-10"
+    },
+    {
+      "title": "Virtual I/O Device (VIRTIO) Version 1.1",
+      "url": "https://docs.oasis-open.org/virtio/virtio/v1.1/cs01/virtio-v1.1-cs01.html",
+      "status": "Committee Specification 01",
+      "revision": "1.1 CS01 (2019-04-11)",
+      "checked": "2026-12-10"
+    },
+    {
+      "title": "Virtual I/O Device (VIRTIO) Version 1.0",
+      "url": "https://docs.oasis-open.org/virtio/virtio/v1.0/cs04/virtio-v1.0-cs04.html",
+      "status": "Committee Specification 04",
+      "revision": "1.0 CS04 (2016-03-03)",
+      "checked": "2026-12-10"
+    }
+  ]
+}

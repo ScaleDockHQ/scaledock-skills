@@ -1,0 +1,37 @@
+{
+  "version": "1.0.0",
+  "kind": "standard",
+  "organization": "ScaleDock",
+  "date": "December 2026",
+  "abstract": "Covers OASIS Election Markup Language (EML) for structured election and voter services XML interchange. EML 7.0 (CS01, 2011-10-27) is current; EML 6.0 (CS01, 2010-08-19) is legacy. SKILL.md holds the workflow and core invariants; references split version guidance and quoted specification requirements.",
+  "versions": [
+    {
+      "id": "eml-7.0",
+      "label": "EML 7.0",
+      "status": "current",
+      "revision": "EML v7.0 CS01 (2011-10-27)"
+    },
+    {
+      "id": "eml-6.0",
+      "label": "EML 6.0",
+      "status": "legacy",
+      "revision": "EML v6.0 CS01 (2010-08-19)"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Election Markup Language (EML) Specification Version 7.0",
+      "url": "https://docs.oasis-open.org/election/eml/v7.0/cs01/eml-v7.0-cs01.html",
+      "status": "Committee Specification 01",
+      "revision": "EML v7.0 CS01 (2011-10-27)",
+      "checked": "2026-12-10"
+    },
+    {
+      "title": "Election Markup Language (EML) Specification Version 6.0",
+      "url": "https://docs.oasis-open.org/election/eml/v6.0/cs01/EML-Specification-v6.0-cs01.html",
+      "status": "Committee Specification 01",
+      "revision": "EML v6.0 CS01 (2010-08-19)",
+      "checked": "2026-12-10"
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "version": "1.0.0",
+  "kind": "standard",
+  "organization": "ScaleDock",
+  "date": "December 2026",
+  "abstract": "Covers the OASIS Business Document Exchange (BDXR) specification family: Service Metadata Publishing (SMP 2.0 current, SMP 1.0 supported), Business Document Metadata Service Location (BDXL 1.0 current), and Exchange Header Envelope (XHE 1.0 current). SKILL.md holds the workflow and core invariants; references split version lines and upgrades from normative requirements cited by section.",
+  "versions": [
+    {
+      "id": "smp-2.0",
+      "label": "SMP 2.0",
+      "status": "current",
+      "revision": "OASIS Standard (14 February 2021)",
+      "family": "smp"
+    },
+    {
+      "id": "smp-1.0",
+      "label": "SMP 1.0",
+      "status": "supported",
+      "revision": "OASIS Standard (01 August 2017)",
+      "family": "smp"
+    },
+    {
+      "id": "bdxl-1.0",
+      "label": "BDXL 1.0",
+      "status": "current",
+      "revision": "OASIS Standard (01 August 2017)",
+      "family": "bdxl"
+    },
+    {
+      "id": "xhe-1.0",
+      "label": "XHE 1.0",
+      "status": "current",
+      "revision": "OASIS Standard (25 April 2021)",
+      "family": "xhe"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Service Metadata Publishing (SMP) Version 2.0",
+      "url": "https://docs.oasis-open.org/bdxr/bdx-smp/v2.0/os/bdx-smp-v2.0-os.html",
+      "status": "OASIS Standard",
+      "revision": "OASIS Standard (14 February 2021)",
+      "checked": "2026-12-10"
+    },
+    {
+      "title": "Service Metadata Publishing (SMP) Version 1.0",
+      "url": "https://docs.oasis-open.org/bdxr/bdx-smp/v1.0/os/bdx-smp-v1.0-os.html",
+      "status": "OASIS Standard",
+      "revision": "OASIS Standard (01 August 2017)",
+      "checked": "2026-12-10"
+    },
+    {
+      "title": "Business Document Metadata Service Location Version 1.0",
+      "url": "https://docs.oasis-open.org/bdxr/BDX-Location/v1.0/os/BDX-Location-v1.0-os.html",
+      "status": "OASIS Standard",
+      "revision": "OASIS Standard (01 August 2017)",
+      "checked": "2026-12-10"
+    },
+    {
+      "title": "Exchange Header Envelope (XHE) Version 1.0",
+      "url": "https://docs.oasis-open.org/bdxr/xhe/v1.0/os/xhe-v1.0-os-oasis.html",
+      "status": "OASIS Standard",
+      "revision": "OASIS Standard (25 April 2021)",
+      "checked": "2026-12-10"
+    }
+  ]
+}

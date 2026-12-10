@@ -1,0 +1,58 @@
+{
+  "version": "1.0.0",
+  "kind": "standard",
+  "organization": "ScaleDock",
+  "date": "December 2026",
+  "abstract": "Covers the OASIS Open Document Format for Office Applications (OpenDocument / ODF) specification. OpenDocument 1.4 (OASIS Standard, 2025-10-06) is current across Parts 1-4 (Introduction, Packages, Schema, Formula) and OpenDocument 1.3 (OASIS Standard, 2021-04-27) is supported. SKILL.md holds the invariants and workflow; references split version lines and normative requirements.",
+  "versions": [
+    {
+      "id": "opendocument-1.4",
+      "label": "OpenDocument 1.4",
+      "status": "current",
+      "revision": "OpenDocument v1.4 OASIS Standard, 2025-10-06"
+    },
+    {
+      "id": "opendocument-1.3",
+      "label": "OpenDocument 1.3",
+      "status": "supported",
+      "revision": "OpenDocument v1.3 OASIS Standard, 2021-04-27"
+    }
+  ],
+  "sources": [
+    {
+      "title": "OpenDocument 1.4 Part 1: Introduction",
+      "url": "https://docs.oasis-open.org/office/OpenDocument/v1.4/os/part1-introduction/OpenDocument-v1.4-os-part1-introduction.html",
+      "status": "OASIS Standard",
+      "revision": "OpenDocument v1.4, 2025-10-06",
+      "checked": "2026-12-10"
+    },
+    {
+      "title": "OpenDocument 1.4 Part 2: Packages",
+      "url": "https://docs.oasis-open.org/office/OpenDocument/v1.4/os/part2-packages/OpenDocument-v1.4-os-part2-packages.html",
+      "status": "OASIS Standard",
+      "revision": "OpenDocument v1.4, 2025-10-06",
+      "checked": "2026-12-10"
+    },
+    {
+      "title": "OpenDocument 1.4 Part 3: OpenDocument Schema",
+      "url": "https://docs.oasis-open.org/office/OpenDocument/v1.4/os/part3-schema/OpenDocument-v1.4-os-part3-schema.html",
+      "status": "OASIS Standard",
+      "revision": "OpenDocument v1.4, 2025-10-06",
+      "checked": "2026-12-10"
+    },
+    {
+      "title": "OpenDocument 1.4 Part 4: Recalculated Formula (OpenFormula) Format",
+      "url": "https://docs.oasis-open.org/office/OpenDocument/v1.4/os/part4-formula/OpenDocument-v1.4-os-part4-formula.html",
+      "status": "OASIS Standard",
+      "revision": "OpenDocument v1.4, 2025-10-06",
+      "checked": "2026-12-10"
+    },
+    {
+      "title": "OpenDocument 1.3 Part 1: Introduction",
+      "url": "https://docs.oasis-open.org/office/OpenDocument/v1.3/os/part1-introduction/OpenDocument-v1.3-os-part1-introduction.html",
+      "status": "OASIS Standard",
+      "revision": "OpenDocument v1.3, 2021-04-27",
+      "checked": "2026-12-10"
+    }
+  ]
+}

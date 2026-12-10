@@ -1,0 +1,67 @@
+{
+  "version": "1.0.0",
+  "kind": "standard",
+  "organization": "ScaleDock",
+  "date": "December 2026",
+  "abstract": "Covers OASIS OBIX (Open Building Information Exchange) 1.1 core object model, contracts, Lobby, watches, history, alarms and conformance, together with Common Encodings 1.0 (XML, OBIX Binary, JSON, EXI), REST Bindings 1.0 (HTTP and CoAP) and WebSocket Bindings 1.0. SKILL.md holds the workflow and core invariants; references split version lines and normative requirements.",
+  "versions": [
+    {
+      "id": "obix-1.1",
+      "label": "OBIX 1.1",
+      "status": "current",
+      "revision": "Committee Specification 01 (2015-09-14)",
+      "family": "core"
+    },
+    {
+      "id": "obix-encodings-1.0",
+      "label": "OBIX Common Encodings 1.0",
+      "status": "current",
+      "revision": "Committee Specification 01 (2015-09-14)",
+      "family": "encodings"
+    },
+    {
+      "id": "obix-rest-1.0",
+      "label": "OBIX REST Bindings 1.0",
+      "status": "current",
+      "revision": "Committee Specification 01 (2015-09-14)",
+      "family": "rest"
+    },
+    {
+      "id": "obix-websocket-1.0",
+      "label": "OBIX WebSocket Bindings 1.0",
+      "status": "current",
+      "revision": "Committee Specification 01 (2015-09-14)",
+      "family": "websocket"
+    }
+  ],
+  "sources": [
+    {
+      "title": "OBIX Version 1.1",
+      "url": "https://docs.oasis-open.org/obix/obix/v1.1/cs01/obix-v1.1-cs01.html",
+      "status": "Committee Specification 01",
+      "revision": "1.1 CS01 (2015-09-14)",
+      "checked": "2026-12-10"
+    },
+    {
+      "title": "Encodings for OBIX: Common Encodings Version 1.0",
+      "url": "https://docs.oasis-open.org/obix/obix-encodings/v1.0/cs01/obix-encodings-v1.0-cs01.html",
+      "status": "Committee Specification 01",
+      "revision": "1.0 CS01 (2015-09-14)",
+      "checked": "2026-12-10"
+    },
+    {
+      "title": "Bindings for OBIX: REST Bindings Version 1.0",
+      "url": "https://docs.oasis-open.org/obix/obix-rest/v1.0/cs01/obix-rest-v1.0-cs01.html",
+      "status": "Committee Specification 01",
+      "revision": "1.0 CS01 (2015-09-14)",
+      "checked": "2026-12-10"
+    },
+    {
+      "title": "Bindings for OBIX: WebSocket Bindings Version 1.0",
+      "url": "https://docs.oasis-open.org/obix/obix-websocket/v1.0/cs01/obix-websocket-v1.0-cs01.html",
+      "status": "Committee Specification 01",
+      "revision": "1.0 CS01 (2015-09-14)",
+      "checked": "2026-12-10"
+    }
+  ]
+}

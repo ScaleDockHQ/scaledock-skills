@@ -39,6 +39,7 @@ The skill was written from these sources, pinned in `metadata.json`:
 - [XML Signature 1.1](https://www.w3.org/TR/xmldsig-core1/): W3C Recommendation, 11 April 2013.
 - [Exclusive XML Canonicalization 1.0](https://www.w3.org/TR/xml-exc-c14n/): W3C Recommendation, 18 July 2002.
 - [XML Signature Best Practices](https://www.w3.org/TR/xmldsig-bestpractices/): W3C Working Group Note, 11 April 2013.
+- [XSPA Profile of SAML v2.0 for Healthcare Version 2.0](https://docs.oasis-open.org/xspa/saml-xspa/v2.0/cs01/saml-xspa-v2.0-cs01.html): OASIS Committee Specification 01, 23 April 2019.
 
 ## License
 

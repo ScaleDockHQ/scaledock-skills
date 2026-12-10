@@ -158,12 +158,15 @@ export function tokensFromUrl(url) {
     }
   }
 
-  for (const match of clean.matchAll(/CELEX(?::|%3A)([0-9A-Z]+)/gi)) {
+  for (const match of clean.matchAll(/celex(?::|%3A|\/)([0-9A-Z]+)/gi)) {
     tokens.add(`celex:${match[1].toLowerCase()}`);
   }
 
   const ecma = clean.match(/ecma-(\d+)/i);
   if (ecma) tokens.add(`ecma:${Number(ecma[1])}`);
+
+  const oasis = clean.match(/docs\.oasis-open\.org\/([a-z0-9-]+)(?:\/|$)/i);
+  if (oasis) tokens.add(`oasis:${oasis[1].toLowerCase()}`);
 
   return [...tokens];
 }
@@ -200,13 +203,17 @@ async function mapPool(items, fn) {
 }
 
 async function fetchText(url, accept) {
+  const headers = {
+    "user-agent": USER_AGENT,
+    accept: accept ?? "*/*",
+  };
+  if (url.startsWith("https://api.github.com/") && process.env.GITHUB_TOKEN) {
+    headers.authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
+  }
   const response = await fetch(url, {
     redirect: "follow",
     signal: AbortSignal.timeout(TIMEOUT_MS),
-    headers: {
-      "user-agent": USER_AGENT,
-      accept: accept ?? "*/*",
-    },
+    headers,
   });
   if (!response.ok) throw new Error(`HTTP ${response.status}`);
   return { text: await response.text(), url: response.url };
@@ -939,9 +946,17 @@ async function loadCatalog(entries, failures) {
   const loaded = await mapPool(entries, async (entry) => {
     try {
       const rows = await parseCatalogEntry(entry);
+      if (rows.length === 0) {
+        fail(
+          failures,
+          entry.publisher,
+          entry.url ?? entry.id,
+          "0 rows matched",
+        );
+      }
       return { id: entry.id, rows };
     } catch (error) {
-      fail(failures, entry.publisher, entry.url, error);
+      fail(failures, entry.publisher, entry.url ?? entry.id, error);
       return { id: entry.id, rows: [] };
     }
   });
@@ -970,6 +985,8 @@ async function parseCatalogEntry(entry) {
       return parseSitemap(entry);
     case "omg-specs":
       return parseOmg(entry);
+    case "static":
+      return parseStatic(entry);
     default:
       throw new Error(`unknown parser ${entry.parser}`);
   }
@@ -1103,7 +1120,10 @@ async function parseOasis(entry) {
         status: info.os ? "OASIS Standard" : "listed",
         date: "—",
         url: `https://docs.oasis-open.org/${id}/`,
-        tokens: [`url:https://docs.oasis-open.org/${id}`.toLowerCase()],
+        tokens: [
+          `oasis:${id}`,
+          `url:https://docs.oasis-open.org/${id}`.toLowerCase(),
+        ],
       }),
     );
 }
@@ -1235,6 +1255,23 @@ function row(entry, fields) {
     ...fields,
     catalogId: entry.id,
   };
+}
+
+function parseStatic(entry) {
+  return (entry.items ?? []).map((item) =>
+    row(entry, {
+      id: item.id,
+      title: item.title ?? item.id,
+      status: item.status ?? "listed",
+      date: item.date ?? "—",
+      url: item.url,
+      detail: item.detail ?? "",
+      tokens: [
+        ...tokensFromUrl(item.url),
+        ...(item.tokens ?? []).map((token) => String(token).toLowerCase()),
+      ],
+    }),
+  );
 }
 
 function publisherCatalog(entries, rowsById, skills, tokenMap) {

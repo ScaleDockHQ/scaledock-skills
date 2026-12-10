@@ -1,0 +1,24 @@
+{
+  "version": "1.0.0",
+  "kind": "standard",
+  "organization": "ScaleDock",
+  "date": "December 2026",
+  "abstract": "Covers the OASIS LegalRuleML Core Specification Version 1.0 for representing legal norms, deontic specifications, defeasible rules, and legal metadata in XML and RDF. LegalRuleML 1.0 (OASIS Standard, 30 August 2021) is current. SKILL.md holds the workflow and invariants; references split version lines and normative requirements from the pinned text.",
+  "versions": [
+    {
+      "id": "legalruleml-1.0",
+      "label": "LegalRuleML 1.0",
+      "status": "current",
+      "revision": "LegalRuleML Core Specification Version 1.0 (OASIS Standard, 30 August 2021)"
+    }
+  ],
+  "sources": [
+    {
+      "title": "LegalRuleML Core Specification Version 1.0",
+      "url": "https://docs.oasis-open.org/legalruleml/legalruleml-core-spec/v1.0/os/legalruleml-core-spec-v1.0-os.html",
+      "status": "OASIS Standard",
+      "revision": "LegalRuleML Core Specification Version 1.0 (OASIS Standard, 30 August 2021)",
+      "checked": "2026-12-10"
+    }
+  ]
+}

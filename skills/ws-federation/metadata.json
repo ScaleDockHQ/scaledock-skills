@@ -1,0 +1,24 @@
+{
+  "version": "1.0.0",
+  "kind": "standard",
+  "organization": "ScaleDock",
+  "date": "December 2026",
+  "abstract": "Covers OASIS Web Services Federation Language (WS-Federation) Version 1.2 (OASIS Standard, 22 May 2009), the current version line. SKILL.md holds the workflow and core invariants; references split version status and normative requirements by section.",
+  "versions": [
+    {
+      "id": "ws-federation-1.2",
+      "label": "WS-Federation 1.2",
+      "status": "current",
+      "revision": "OASIS Standard (22 May 2009)"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Web Services Federation Language (WS-Federation) Version 1.2",
+      "url": "https://docs.oasis-open.org/wsfed/federation/v1.2/os/ws-federation-1.2-spec-os.html",
+      "status": "OASIS Standard",
+      "revision": "OASIS Standard (22 May 2009)",
+      "checked": "2026-12-10"
+    }
+  ]
+}

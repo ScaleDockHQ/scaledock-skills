@@ -1,0 +1,53 @@
+{
+  "version": "1.0.0",
+  "kind": "standard",
+  "organization": "ScaleDock",
+  "date": "December 2026",
+  "abstract": "Covers OASIS RELAX NG for XML schema validation across three current Committee Specifications: RELAX NG 1.0 (XML syntax, simplification, semantics, and restrictions), RELAX NG Compact Syntax 1.0 (non-XML syntax and translation to XML syntax), and RELAX NG DTD Compatibility 1.0 (default values, ID/IDREF/IDREFS, and documentation). SKILL.md holds the workflow and core invariants; references split version lines and normative requirements.",
+  "versions": [
+    {
+      "id": "relax-ng-1.0",
+      "label": "RELAX NG 1.0",
+      "status": "current",
+      "revision": "Committee Specification, 3 December 2001",
+      "family": "core"
+    },
+    {
+      "id": "relax-ng-compact-1.0",
+      "label": "RELAX NG Compact Syntax 1.0",
+      "status": "current",
+      "revision": "Committee Specification, 21 November 2002",
+      "family": "compact-syntax"
+    },
+    {
+      "id": "relax-ng-dtd-compatibility-1.0",
+      "label": "RELAX NG DTD Compatibility 1.0",
+      "status": "current",
+      "revision": "Committee Specification, 3 December 2001",
+      "family": "dtd-compatibility"
+    }
+  ],
+  "sources": [
+    {
+      "title": "RELAX NG Specification",
+      "url": "https://www.oasis-open.org/committees/relax-ng/spec-20011203.html",
+      "status": "OASIS Committee Specification",
+      "revision": "3 December 2001",
+      "checked": "2026-12-10"
+    },
+    {
+      "title": "RELAX NG Compact Syntax",
+      "url": "https://www.oasis-open.org/committees/relax-ng/compact-20021121.html",
+      "status": "OASIS Committee Specification",
+      "revision": "21 November 2002",
+      "checked": "2026-12-10"
+    },
+    {
+      "title": "RELAX NG DTD Compatibility",
+      "url": "https://www.oasis-open.org/committees/relax-ng/compatibility-20011203.html",
+      "status": "OASIS Committee Specification",
+      "revision": "3 December 2001",
+      "checked": "2026-12-10"
+    }
+  ]
+}
