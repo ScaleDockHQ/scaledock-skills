@@ -1,0 +1,67 @@
+{
+  "version": "1.0.0",
+  "kind": "standard",
+  "organization": "ScaleDock",
+  "date": "December 2026",
+  "abstract": "Covers the OASIS LegalXML Electronic Court Filing (ECF) specifications. ECF 5.01 (CS01, 29 Sep 2023) and ECF Web Services SIP 5.01 (CS01, 29 Sep 2023) are current; ECF 4.1 (CS01, 29 Sep 2023) is supported; ECF 4.01 Plus Errata 02 (OASIS Standard, 07 Jul 2015) is legacy. SKILL.md holds the workflow and invariants; references split version selection and upgrade guidance from normative requirements.",
+  "versions": [
+    {
+      "id": "ecf-5.01",
+      "label": "ECF 5.01",
+      "status": "current",
+      "revision": "Committee Specification 01 (2023-09-29)",
+      "family": "core"
+    },
+    {
+      "id": "ecf-webservices-5.01",
+      "label": "ECF Web Services SIP 5.01",
+      "status": "current",
+      "revision": "Committee Specification 01 (2023-09-29)",
+      "family": "webservices-sip"
+    },
+    {
+      "id": "ecf-4.1",
+      "label": "ECF 4.1",
+      "status": "supported",
+      "revision": "Committee Specification 01 (2023-09-29)",
+      "family": "core"
+    },
+    {
+      "id": "ecf-4.01",
+      "label": "ECF 4.01 Plus Errata 02",
+      "status": "legacy",
+      "revision": "OASIS Standard incorporating Approved Errata 02 (2015-07-07)",
+      "family": "core"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Electronic Court Filing Version 5.01",
+      "url": "https://docs.oasis-open.org/legalxml-courtfiling/ecf/v5.01/cs01/ecf-v5.01-cs01.html",
+      "status": "Committee Specification 01",
+      "revision": "v5.01 CS01 (2023-09-29)",
+      "checked": "2026-12-10"
+    },
+    {
+      "title": "Electronic Court Filing Web Services Service Interaction Profile Version 5.01",
+      "url": "https://docs.oasis-open.org/legalxml-courtfiling/ecf-webservices/v5.01/cs01/ecf-webservices-v5.01-cs01.html",
+      "status": "Committee Specification 01",
+      "revision": "v5.01 CS01 (2023-09-29)",
+      "checked": "2026-12-10"
+    },
+    {
+      "title": "Electronic Court Filing Version 4.1",
+      "url": "https://docs.oasis-open.org/legalxml-courtfiling/ecf/v4.1/cs01/ecf-v4.1-cs01.html",
+      "status": "Committee Specification 01",
+      "revision": "v4.1 CS01 (2023-09-29)",
+      "checked": "2026-12-10"
+    },
+    {
+      "title": "Electronic Court Filing Version 4.01 Plus Errata 02",
+      "url": "https://docs.oasis-open.org/legalxml-courtfiling/specs/ecf/v4.01/ecf-v4.01-spec/errata02/os/ecf-v4.01-spec-errata02-os-complete.html",
+      "status": "OASIS Standard",
+      "revision": "v4.01 Plus Errata 02 OS (2015-07-07)",
+      "checked": "2026-12-10"
+    }
+  ]
+}
