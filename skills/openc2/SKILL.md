@@ -5,7 +5,7 @@ description: >-
 license: MIT
 metadata:
   author: ScaleDockHQ
-  version: "1.0.1"
+  version: "1.1.0"
   kind: standard
 ---
 
@@ -67,3 +67,5 @@ Install related spec skills by name with `npx skills add ScaleDockHQ/scaledock-s
 Status uses the publishing body's own maturity term. Checked is the date the source was last read.
 
 - [OpenC2 Language 1.0](https://docs.oasis-open.org/openc2/oc2ls/v1.0/oc2ls-v1.0.html): OASIS Standard, OpenC2 Language Specification 1.0, fetched 2026-10-06 (OASIS Standard, 2026-10-06), checked 2026-10-06.
+- [Transfer of OpenC2 Messages via HTTPS 1.1](https://docs.oasis-open.org/openc2/open-impl-https/v1.1/cs01/open-impl-https-v1.1-cs01.html): OASIS Committee Specification 01, 30 November 2021, checked 2026-12-10.
+- [Transfer of OpenC2 Messages via MQTT 1.0](https://docs.oasis-open.org/openc2/transf-mqtt/v1.0/cs01/transf-mqtt-v1.0-cs01.html): OASIS Committee Specification 01, 19 November 2021, checked 2026-12-10.
