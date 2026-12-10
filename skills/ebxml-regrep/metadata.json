@@ -1,0 +1,60 @@
+{
+  "version": "1.0.0",
+  "kind": "standard",
+  "organization": "ScaleDock",
+  "date": "December 2026",
+  "abstract": "Covers OASIS ebXML RegRep Version 4.0 (Overview, Registry Information Model ebRIM, and Services and Protocols ebRS) and the companion ebXML Messaging Protocol Binding for RegRep Version 1.0 for ebMS 3.0, AS4, and ebMS 2.0. RegRep 4.0 and the ebMS binding 1.0 are current; RegRep 3.0 is legacy. SKILL.md defines the workflow and invariants; references split version guidance and normative requirements by spec section.",
+  "versions": [
+    {
+      "id": "regrep-4.0",
+      "label": "OASIS ebXML RegRep 4.0",
+      "status": "current",
+      "revision": "OASIS Standard (2012-01-25)",
+      "family": "core"
+    },
+    {
+      "id": "regrep-3.0",
+      "label": "OASIS ebXML RegRep 3.0",
+      "status": "legacy",
+      "revision": "OASIS Standard (superseded by 4.0)",
+      "family": "core"
+    },
+    {
+      "id": "ebrr-ebms-1.0",
+      "label": "ebXML Messaging Protocol Binding for RegRep 1.0",
+      "status": "current",
+      "revision": "Committee Specification 01 (2021-03-09)",
+      "family": "ebms-binding"
+    }
+  ],
+  "sources": [
+    {
+      "title": "OASIS ebXML RegRep Version 4.0 Part 0: Overview Document",
+      "url": "https://docs.oasis-open.org/regrep/regrep-core/v4.0/os/regrep-core-overview-v4.0-os.html",
+      "status": "OASIS Standard",
+      "revision": "25 January 2012",
+      "checked": "2026-12-10"
+    },
+    {
+      "title": "OASIS ebXML RegRep Version 4.0 Part 1: Registry Information Model (ebRIM)",
+      "url": "https://docs.oasis-open.org/regrep/regrep-core/v4.0/os/regrep-core-rim-v4.0-os.html",
+      "status": "OASIS Standard",
+      "revision": "25 January 2012",
+      "checked": "2026-12-10"
+    },
+    {
+      "title": "OASIS ebXML RegRep Version 4.0 Part 2: Services and Protocols (ebRS)",
+      "url": "https://docs.oasis-open.org/regrep/regrep-core/v4.0/os/regrep-core-rs-v4.0-os.html",
+      "status": "OASIS Standard",
+      "revision": "25 January 2012",
+      "checked": "2026-12-10"
+    },
+    {
+      "title": "ebXML Messaging Protocol Binding for RegRep Version 1.0",
+      "url": "https://docs.oasis-open.org/ebcore/ebrr-ebms/v1.0/cs01/ebrr-ebms-v1.0-cs01.html",
+      "status": "Committee Specification 01",
+      "revision": "09 March 2021",
+      "checked": "2026-12-10"
+    }
+  ]
+}
