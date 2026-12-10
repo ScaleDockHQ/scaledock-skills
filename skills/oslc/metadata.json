@@ -1,0 +1,67 @@
+{
+  "version": "1.0.0",
+  "kind": "standard",
+  "organization": "ScaleDock",
+  "date": "December 2026",
+  "abstract": "Covers the OASIS Open Services for Lifecycle Collaboration (OSLC) specifications: OSLC Core 3.0 (Overview, Discovery and Resource Shape), OSLC Change Management 3.0 (with Approved Errata 01) and OSLC PROMCODE 1.0. All three families are current OASIS Standards. SKILL.md holds the workflow and core invariants; references split version lines and normative requirements by specification section.",
+  "versions": [
+    {
+      "id": "oslc-core-3.0",
+      "label": "OSLC Core 3.0",
+      "status": "current",
+      "revision": "OASIS Standard (2021-08-26)",
+      "family": "core"
+    },
+    {
+      "id": "oslc-cm-3.0",
+      "label": "OSLC Change Management 3.0",
+      "status": "current",
+      "revision": "OASIS Standard with Approved Errata 01 (2023-07-06)",
+      "family": "cm"
+    },
+    {
+      "id": "oslc-promcode-1.0",
+      "label": "OSLC PROMCODE 1.0",
+      "status": "current",
+      "revision": "OASIS Standard (2022-03-11)",
+      "family": "promcode"
+    }
+  ],
+  "sources": [
+    {
+      "title": "OSLC Core Version 3.0. Part 1: Overview",
+      "url": "https://docs.oasis-open-projects.org/oslc-op/core/v3.0/os/oslc-core.html",
+      "status": "OASIS Standard",
+      "revision": "26 August 2021",
+      "checked": "2026-12-10"
+    },
+    {
+      "title": "OSLC Core Version 3.0. Part 2: Discovery",
+      "url": "https://docs.oasis-open-projects.org/oslc-op/core/v3.0/os/discovery.html",
+      "status": "OASIS Standard",
+      "revision": "26 August 2021",
+      "checked": "2026-12-10"
+    },
+    {
+      "title": "OSLC Core Version 3.0. Part 6: Resource Shape",
+      "url": "https://docs.oasis-open-projects.org/oslc-op/core/v3.0/os/resource-shape.html",
+      "status": "OASIS Standard",
+      "revision": "26 August 2021",
+      "checked": "2026-12-10"
+    },
+    {
+      "title": "OSLC Change Management Version 3.0. Part 1: Specification",
+      "url": "https://docs.oasis-open-projects.org/oslc-op/cm/v3.0/errata01/os/change-mgt-spec.html",
+      "status": "OASIS Standard with Approved Errata 01",
+      "revision": "06 July 2023",
+      "checked": "2026-12-10"
+    },
+    {
+      "title": "OSLC PROMCODE Version 1.0. Part 1: Specification",
+      "url": "https://docs.oasis-open.org/oslc-promcode/promcode/v1.0/os/promcode-spec.html",
+      "status": "OASIS Standard",
+      "revision": "11 March 2022",
+      "checked": "2026-12-10"
+    }
+  ]
+}
