@@ -18,7 +18,7 @@ description: >-
 license: MIT
 metadata:
   author: ScaleDockHQ
-  version: "1.0.2"
+  version: "1.1.0"
   kind: standard
 ---
 
@@ -126,3 +126,4 @@ Status uses the publishing body's own maturity term. Checked is the date the sou
 - [XML Signature Syntax and Processing Version 1.1 (XMLDSig)](https://www.w3.org/TR/xmldsig-core1/): W3C Recommendation, 11 April 2013, checked 2026-10-05.
 - [Exclusive XML Canonicalization Version 1.0](https://www.w3.org/TR/xml-exc-c14n/): W3C Recommendation, 18 July 2002, checked 2026-10-05.
 - [XML Signature Best Practices (BP)](https://www.w3.org/TR/xmldsig-bestpractices/): W3C Working Group Note, 11 April 2013, checked 2026-10-05.
+- [XSPA Profile of SAML v2.0 for Healthcare Version 2.0](https://docs.oasis-open.org/xspa/saml-xspa/v2.0/cs01/saml-xspa-v2.0-cs01.html): OASIS Committee Specification 01, 23 April 2019, checked 2026-12-10.
