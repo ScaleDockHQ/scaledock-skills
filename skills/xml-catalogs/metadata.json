@@ -1,0 +1,37 @@
+{
+  "version": "1.0.0",
+  "kind": "standard",
+  "organization": "ScaleDock",
+  "date": "December 2026",
+  "abstract": "Covers OASIS XML Catalogs. XML Catalogs 1.1 (OASIS Standard, 2005-10-07) is current; XML Catalogs 1.0 (Committee Specification, 2001-08-06) is legacy. SKILL.md holds the core invariants and resolution workflow; references split version lines and normative requirements from the pinned specification text.",
+  "versions": [
+    {
+      "id": "xml-catalogs-1.1",
+      "label": "XML Catalogs 1.1",
+      "status": "current",
+      "revision": "OASIS Standard V1.1 (2005-10-07)"
+    },
+    {
+      "id": "xml-catalogs-1.0",
+      "label": "XML Catalogs 1.0",
+      "status": "legacy",
+      "revision": "Committee Specification 1.0 (2001-08-06)"
+    }
+  ],
+  "sources": [
+    {
+      "title": "XML Catalogs 1.1",
+      "url": "https://groups.oasis-open.org/higherlogic/ws/public/download/14809/xml-catalogs.html",
+      "status": "OASIS Standard",
+      "revision": "OASIS Standard V1.1 (2005-10-07)",
+      "checked": "2026-12-10"
+    },
+    {
+      "title": "XML Catalogs 1.0",
+      "url": "https://www.oasis-open.org/committees/entity/spec-2001-08-06.html",
+      "status": "OASIS Committee Specification",
+      "revision": "Committee Specification 1.0 (2001-08-06)",
+      "checked": "2026-12-10"
+    }
+  ]
+}
