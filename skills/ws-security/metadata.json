@@ -1,0 +1,71 @@
+{
+  "version": "1.0.0",
+  "kind": "standard",
+  "organization": "ScaleDock",
+  "date": "December 2026",
+  "abstract": "Covers OASIS Web Services Security (WS-Security) SOAP Message Security and the UsernameToken, X.509 Certificate, and SAML token profiles. WS-Security 1.1.1 (18 May 2012) is current, WS-Security 1.1 (01 February 2006) is supported, and WS-Security 1.0 (01 April 2004) is legacy. SKILL.md holds the workflow and invariants; references split version selection/upgrades and normative quotes from the pinned texts.",
+  "versions": [
+    {
+      "id": "wss-1.1.1",
+      "label": "WS-Security 1.1.1",
+      "status": "current",
+      "revision": "OASIS Standard (2012-05-18)"
+    },
+    {
+      "id": "wss-1.1",
+      "label": "WS-Security 1.1",
+      "status": "supported",
+      "revision": "OASIS Standard (2006-02-01)"
+    },
+    {
+      "id": "wss-1.0",
+      "label": "WS-Security 1.0",
+      "status": "legacy",
+      "revision": "OASIS Standard (2004-04-01)"
+    }
+  ],
+  "sources": [
+    {
+      "title": "WS-Security: SOAP Message Security Version 1.1.1",
+      "url": "https://docs.oasis-open.org/wss-m/wss/v1.1.1/os/wss-SOAPMessageSecurity-v1.1.1-os.html",
+      "status": "OASIS Standard",
+      "revision": "18 May 2012",
+      "checked": "2026-12-10"
+    },
+    {
+      "title": "WS-Security: Username Token Profile Version 1.1.1",
+      "url": "https://docs.oasis-open.org/wss-m/wss/v1.1.1/os/wss-UsernameTokenProfile-v1.1.1-os.html",
+      "status": "OASIS Standard",
+      "revision": "18 May 2012",
+      "checked": "2026-12-10"
+    },
+    {
+      "title": "WS-Security: X.509 Certificate Token Profile Version 1.1.1",
+      "url": "https://docs.oasis-open.org/wss-m/wss/v1.1.1/os/wss-x509TokenProfile-v1.1.1-os.html",
+      "status": "OASIS Standard",
+      "revision": "18 May 2012",
+      "checked": "2026-12-10"
+    },
+    {
+      "title": "WS-Security: SAML Token Profile Version 1.1.1",
+      "url": "https://docs.oasis-open.org/wss-m/wss/v1.1.1/os/wss-SAMLTokenProfile-v1.1.1-os.html",
+      "status": "OASIS Standard",
+      "revision": "18 May 2012",
+      "checked": "2026-12-10"
+    },
+    {
+      "title": "WS-Security: SOAP Message Security Version 1.1",
+      "url": "https://docs.oasis-open.org/wss/v1.1/wss-v1.1-spec-os-SOAPMessageSecurity.pdf",
+      "status": "OASIS Standard",
+      "revision": "01 February 2006",
+      "checked": "2026-12-10"
+    },
+    {
+      "title": "WS-Security: SOAP Message Security Version 1.0",
+      "url": "https://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-soap-message-security-1.0.pdf",
+      "status": "OASIS Standard",
+      "revision": "01 April 2004",
+      "checked": "2026-12-10"
+    }
+  ]
+}
