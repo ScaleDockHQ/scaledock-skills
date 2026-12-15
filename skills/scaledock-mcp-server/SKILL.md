@@ -4,7 +4,7 @@ description: Build or harden a ScaleDock MCP server that follows the MCP base pr
 license: MIT
 metadata:
   author: ScaleDockHQ
-  version: "1.4.0"
+  version: "1.4.1"
 ---
 
 # ScaleDock MCP server
@@ -43,18 +43,18 @@ Optional: `mcp-apps` (`npx skills add ScaleDockHQ/scaledock-skills --skill mcp-a
 
 ## Workflow
 
-1. **Set the inputs and read the docs.** Read the installed `@modelcontextprotocol/server` docs, the `permdock/mcp` page through the PermDock docs MCP (`https://permdock.dev/mcp`), and the `mcp` and `mcp-authorization` skills' Invariants.
+1. **Set the inputs and read the docs.** Read the installed `@modelcontextprotocol/server` docs, the `permdock/mcp` page through the PermDock docs MCP (`https://permdock.com/docs/mcp`), and the `mcp` and `mcp-authorization` skills' Invariants.
    ✓ You can name the spec revision the SDK serves and the PermDock options you will set.
 2. **Resource server.** Serve Protected Resource Metadata, return 401 with the `resource_metadata` challenge, and verify every bearer token (signature, issuer, expiry, audience) as `mcp-authorization` and `jwt` require. With Supabase, compose `withOAuthProtectedResource` and then `withSupabase({ auth: "user" })` from `@supabase/server` in a `pipeline` from `@supabase/middleware`, and serve the OAuth Consent block at `/oauth/consent` in the app.
    -> [`references/stack.md`](references/stack.md) (how each requirement maps to the ScaleDock stack)
    ✓ An unauthenticated request gets 401 with the metadata URL, a token for another resource is rejected, and a signed-out user reaching `/oauth/consent` signs in and returns to the consent screen.
-3. **Permissions.** Define one permission per tool in `permissions.ts`, grant them in `policy.ts`, and register tools with `protectServer`. Follow `wire-permdock` from `ScaleDockHQ/PermDock`. With `mcp-apps`, link each UI tool to its `ui://` resource and keep its text result; a view's `tools/call` goes through the same PermDock decision.
+3. **Permissions.** Define one permission per tool in `permissions.ts`, grant them in `policy.ts`, and register tools with `protectServer`. Follow `permdock-wire` from `ScaleDockHQ/PermDock`. With `mcp-apps`, link each UI tool to its `ui://` resource and keep its text result; a view's `tools/call` goes through the same PermDock decision.
    ✓ `tools/list` differs per role, and a call without a grant returns a Problem Details denial.
 4. **Approvals and step-up.** Put `approval` on every destructive grant and configure a durable approval store. When a tool needs a scope the token lacks, return the scope challenge that `mcp-authorization` describes.
    ✓ A destructive call returns `approval-required` and resumes only after a distinct approver accepts.
 5. **Errors.** Route every error through one `problemResult()` helper that follows `problem-details`.
    ✓ No stack trace or raw provider message reaches a client.
-6. **Test and audit.** Run the MCP tests from `scaledock-repo-standard` (`tools/list` per role, 401 with metadata, a denial, structured output, the approval path), then run `audit-permissions` from `ScaleDockHQ/PermDock`.
+6. **Test and audit.** Run the MCP tests from `scaledock-repo-standard` (`tools/list` per role, 401 with metadata, a denial, structured output, the approval path), then run `permdock-audit` from `ScaleDockHQ/PermDock`.
    ✓ The tests pass and the audit has no blocker.
 
 ## Verify before done
