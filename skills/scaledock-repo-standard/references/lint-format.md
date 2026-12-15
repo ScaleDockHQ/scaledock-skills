@@ -89,7 +89,7 @@ Override traps:
 - `no-restricted-imports` options in an override replace the root's options instead of merging with them, so spread the exported path and pattern arrays.
 - A framework rule override goes after the Ultracite `react` or `next` preset in the workspace `extends`, or the preset turns the rule back on.
 - An `oxlint-disable-next-line` covers one line. A type-aware rule can report a multi-line expression on a line other than the one under the comment; put the disable above the line the finding names, and let `reportUnusedDisableDirectives` show a misplaced one.
-- A warning from a tool the repo cannot fix (an Xcode build phase, a vendor deprecation) stays visible. Pin it with a test assertion that fails when the cause changes, instead of a setting that hides it (Lienlink `tests/app-config.test.ts`).
+- A warning from a tool the repo cannot fix (an Xcode build phase, a vendor deprecation) stays visible. Pin it with a test assertion that fails when the cause changes, instead of a setting that hides it (an adopting app does this in `tests/app-config.test.ts`).
 
 Bump `typescript` and `oxlint-tsgolint` in the same commit; tsgolint runs the type-aware rules.
 

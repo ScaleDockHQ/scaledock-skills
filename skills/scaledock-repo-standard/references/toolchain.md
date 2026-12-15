@@ -13,7 +13,7 @@ Applies to every repo kind. A tooling repo without TypeScript skips the tsconfig
   - Going from `@types/node` 25 or later down to 24 drops the global `CryptoKey` type. In runtime code, derive it with `Awaited<ReturnType<typeof crypto.subtle.importKey>>` rather than importing it from `node:crypto`.
   - Node strips TypeScript types natively, so never pass `--experimental-strip-types`.
 - **pnpm:** the latest release, as an exact version in `packageManager`, `engines` and `devEngines.packageManager` (`onFail: "download"`), never a range.
-  - `onFail: "download"`, not `"error"`: Vercel's build image ships an older pnpm 12, and `"error"` failed the install with `ERR_PNPM_BAD_PM_VERSION` in SignalDock and another adopting app. `"download"` fetches the pinned version, and the lockfile records its integrity hash.
+  - `onFail: "download"`, not `"error"`: Vercel's build image ships an older pnpm 12, and `"error"` failed the install with `ERR_PNPM_BAD_PM_VERSION` in two adopting apps. `"download"` fetches the pinned version, and the lockfile records its integrity hash.
   - Never turn on Corepack (`ENABLE_EXPERIMENTAL_COREPACK`) on Vercel or in CI. Vercel marks it experimental, Node no longer bundles it after 24, and `devEngines` already selects pnpm. A repo that added the env var removes it in the Vercel dashboard by hand.
   - macOS Gatekeeper blocks the ad-hoc signed pnpm binary when a GUI git client (Cursor, SourceTree) runs the hooks. The report lists the fix as a manual step: add the client to Developer Tools in System Settings, Privacy and Security. `pnpm self-update` brings the block back.
 - **Root `package.json`:** `"private": true`, `"type": "module"`, `"license": "MIT"`.

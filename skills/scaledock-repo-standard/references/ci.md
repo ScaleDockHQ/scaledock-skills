@@ -93,7 +93,7 @@ Applies to every repo kind. Each workflow below runs only the gates the repo has
 ## Caching
 
 - **pnpm store.** `pnpm/setup` with `cache: true`. Only the default branch saves it: the setup action's `save-cache` input defaults to `${{ github.ref == format('refs/heads/{0}', github.event.repository.default_branch) }}`. Composite action input defaults may use the `github` context, so callers never repeat the expression. PRs and the other matrix jobs restore that entry, so they do not upload near-identical stores against the 10 GB per-repo limit, which evicts the least recently used entries.
-  - Only one job (`static`) passes the default-branch expression; every other job leaves `save-cache` at `false`, so one run uploads the store once (PermDock ADR 0066 saved about 3 runner-minutes per push, and a Lienlink run stays under the 10 GB cap). A job that rewrites the catalog pin sets it to `false` explicitly.
+  - Only one job (`static`) passes the default-branch expression; every other job leaves `save-cache` at `false`, so one run uploads the store once (PermDock ADR 0066 saved about 3 runner-minutes per push, and a run in an adopting app stays under the 10 GB cap). A job that rewrites the catalog pin sets it to `false` explicitly.
   - `--allow-build` rewrites `pnpm-workspace.yaml`, a Turbo global input, so restore it with `git checkout -- pnpm-workspace.yaml` after install.
   - A setup post step that takes 13 to 20 seconds on a PR job means the store is still being saved there.
   - _Verified in ScaleDockHQ/permdock PR #162: the post step took 0 to 1 seconds on every PR job._
