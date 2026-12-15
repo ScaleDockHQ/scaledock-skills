@@ -109,13 +109,13 @@ Open the reference only to judge its rows.
 - **Stripe** ([`data-permissions.md`](data-permissions.md)), with Stripe: Data Pipeline connected to each Supabase project; billing reads and entitlement checks served from `stripe_sdp` through `security_invoker` views or functions under RLS, with no Stripe API call on a request path; `stripe_sdp` absent from `supabase/schemas/` and the exposed schemas; a seeded fixture schema locally; webhook handlers limited to side effects. A handler that mirrors Stripe objects into app tables is a `gap`.
 - **Data conventions** ([`data-conventions.md`](data-conventions.md)): `timestamptz` and UTC on the wire, `date` and IANA zones, integer money with a currency, basis points, UUID versus integer IDs and UUIDv7, naming and `created_at`/`updated_at`, standard codes, indexed foreign keys with `on delete`, keyset pagination, the deletion policy.
 - **Programmatic** ([`api.md`](api.md), [`mcp.md`](mcp.md), [`cli.md`](cli.md)): the Hono shell, OpenAPI snapshot, MCP SDK and tools, CLI kind.
-- **CLI contract** ([`cli.md`](cli.md)), with a CLI. One row each; the contract is shared with better-supabase and PermDock, so compare problem codes and effect names with theirs:
+- **CLI contract** ([`cli.md`](cli.md)), with a CLI. One row each; the contract is shared with better-supabase and PermDock, so compare reasons, exit codes and document shapes with theirs:
   - `[cli]` A static manifest with `effects`, lazy `load()`, and a startup-imports test. A citty-based CLI is a `gap`.
-  - `[cli]` `--json` prints the `cli-result-v1` envelope on success and failure, and `--help --json` prints `cli-commands-v1`, both with schemas in `schemas/` and a validating test. A per-command JSON document under `--json` is a `gap`.
-  - `[cli]` Exit codes `0`, `1`, `2`, `3`, `130` and `143`, with `CliError` and no `process.exit` in commands. Exit `2` for missing input is a `gap`.
-  - `[cli]` Agent mode and consent tokens; no command takes `--agent` as its own flag.
+  - `[cli]` `--json` prints `cli-result-v2`: the result document on stdout for a success or a report, and one error document line on stderr with an empty stdout for a failure. `--help --json` prints `cli-commands-v2`. Both have schemas in `schemas/` and a validating test. A per-command JSON document under `--json`, a `cli-result-v1` envelope or an error on stdout is a `gap`.
+  - `[cli]` Exit codes `0`, `1`, `2`, `130` and `143`, with `CliError` and no `process.exit` in commands. Missing input, a confirmation and a login exit `2` with `userActionRequired: true`; exit `3` is a `gap`.
+  - `[cli]` Agent mode, and `confirmation_required` with `data.digest` and `data.effects` until the run passes `--yes --effects-digest <digest>`; no command takes `--agent` as its own flag. A `--confirm` flag, or `--yes` alone as confirmation, is a `gap`.
   - `[cli]` Every writing command goes through the `FilePlan` with `--dry-run`, `--check` and `--force`.
-  - `[cli]` Every secret flag has a `--<name>-stdin` form and an env fallback, and output redacts secrets.
+  - `[cli]` Secrets arrive only through `--<name>-stdin` flags or the environment, and output redacts them. A flag that takes a secret as its value is a `gap`.
   - `[cli]` Completion from the manifest, the docs-flags and side-effects drift test, and the startup budget.
   - `[scaffolding]` One catalogue with defaults drives the builder, `init` flags, codec, completion and help. A builder and `init` with different options, defaults or names is a `gap`.
   - `[scaffolding]` Every option changes files or dependencies. An option that generates nothing is a `gap`.

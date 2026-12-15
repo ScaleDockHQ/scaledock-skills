@@ -4,7 +4,7 @@ description: Make a ScaleDock product enterprise-ready with SCIM 2.0 provisionin
 license: MIT
 metadata:
   author: ScaleDockHQ
-  version: "1.2.0"
+  version: "1.2.1"
 ---
 
 # ScaleDock enterprise identity
@@ -57,7 +57,7 @@ npx skills add ScaleDockHQ/PermDock
    ✓ A `session-revoked` event ends that session's access without waiting for a cache to expire.
 5. **Profiles and workloads.** With FAPI, apply `fapi` and use the PermDock JWT `profile: 'fapi2'` option and `permdock openapi emit --profile fapi2`. With CIBA, act as a client of the customer's CIBA-capable OpenID Provider as `ciba` describes, and treat the returned ID token as the human confirmation on a PermDock approval. With SPIFFE, verify SVIDs as `spiffe` describes; with WIMSE, verify the workload token and its proof as `wimse` describes. Map both to workload principals.
    ✓ The selected profile's checks pass.
-6. **Test and audit.** Add scenario tests for join, role change, deactivation and revocation with `permdock/testing`, then run `audit-permissions` from `ScaleDockHQ/PermDock`.
+6. **Test and audit.** Add scenario tests for join, role change, deactivation and revocation with `permdock/testing`, then run `permdock-audit` from `ScaleDockHQ/PermDock`.
    ✓ Tests pass and the audit has no blocker.
 
 ## Verify before done

@@ -36,7 +36,7 @@ The repo kind decides which parts of the standard apply. A `product` repo gets e
 - **Cheap authenticated pages.** An app with a database records what each signed-in page costs: Data API requests, permission version reads, Postgres time and session verifications. Each request verifies the session once and reads the permission version at most once, islands share one loader per list, and the static shell does no auth reads.
 - **One web product.** The app, docs and marketing sites share one architecture (`nextjs-app-architecture`) and one design reference, so they look and behave alike.
 - **One name per concept.** Every adapter and doc uses the same names for the same things, and a drift test fails on old ones.
-- **One CLI contract.** Every ScaleDock CLI prints the same JSON envelope, exit codes and problem codes, switches to agent mode for coding agents, and asks for consent before it rewrites files or publishes.
+- **One CLI contract.** Every ScaleDock CLI prints the same JSON documents (the result on stdout, an error on stderr), exit codes and reasons, switches to agent mode for coding agents, and asks for confirmation with a digest of the effects before it rewrites files or publishes.
 - **No container engine locally.** Each worktree or agent runs its own Supabase project on the native runtime, with declarative schemas on pg-delta, and tests use that stack instead of Testcontainers. Only PowerSync's local service runs in Docker.
 - **Unit and integration first.** Tests focus on the unit and integration layers. e2e and UI tests are slow and add little, so they are an opt-in for a few critical journeys.
 - **Tool-managed agent files.** The blocks that Next.js and Turborepo write into AGENTS.md are committed as written and never edited by hand.
@@ -78,7 +78,7 @@ The repo kind decides which parts of the standard apply. A `product` repo gets e
 - [`references/auth.md`](references/auth.md): Supabase Auth as the OAuth 2.1 server for every surface, and the OAuth Consent block.
 - [`references/api.md`](references/api.md): Hono, oRPC, Scalar.
 - [`references/mcp.md`](references/mcp.md): MCP server, tools from the contract, docs MCP.
-- [`references/cli.md`](references/cli.md): product, library and tooling CLIs on the contract better-supabase and PermDock share (manifest, `cli-result-v1` envelope, exit codes, agent mode and consent, file writes, flag vocabulary), scaffolding with `init` and a web builder, and the startup budget.
+- [`references/cli.md`](references/cli.md): product, library and tooling CLIs on the contract better-supabase and PermDock share (contract 3: manifest, `cli-result-v2` result and error documents, exit codes, reasons, agent mode and confirmation, file writes, flag vocabulary), scaffolding with `init` and a web builder, and the startup budget.
 - [`references/docs-site.md`](references/docs-site.md): Fumadocs for people and agents.
 - [`references/ai.md`](references/ai.md): AI SDK 7 through AI Gateway, tool approvals and context, `WorkflowAgent`, the Run SDK, telemetry.
 

@@ -1,6 +1,6 @@
 # Specs on the ScaleDock stack
 
-Check option names against the installed packages and the PermDock docs MCP (`https://permdock.dev/mcp`) before you use them.
+Check option names against the installed packages and the PermDock docs MCP (`https://permdock.com/docs/mcp`) before you use them.
 
 | Need                         | Spec skill       | ScaleDock implementation                                                                                                        |
 | ---------------------------- | ---------------- | ------------------------------------------------------------------------------------------------------------------------------- |

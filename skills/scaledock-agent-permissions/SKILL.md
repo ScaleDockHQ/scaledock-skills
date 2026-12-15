@@ -4,7 +4,7 @@ description: Give AI agents least-privilege, auditable access in a ScaleDock pro
 license: MIT
 metadata:
   author: ScaleDockHQ
-  version: "1.2.0"
+  version: "1.2.1"
 ---
 
 # ScaleDock agent permissions
@@ -54,7 +54,7 @@ Optional installs, per surface (`npx skills add ScaleDockHQ/scaledock-skills --s
 
 1. **Set the inputs and threat-model.** Walk the `owasp-agentic` checklist for each selected surface, focusing on tool misuse and identity and privilege abuse. Add `owasp-llm` for the model-facing risks (prompt injection, output handling) and tag threats with `mitre-atlas` techniques when the product keeps a threat model.
    ✓ Every surface has a named principal source, actor source and delegation.
-2. **Tool calls.** For each runtime, use the matching PermDock adapter (`permdock/ai-sdk`, `permdock/claude-agent`, `permdock/openai`, `permdock/eve`, `permdock/mcp`) with `subject`, `actor`, `delegation` and one permission per tool. Follow `wire-permdock`.
+2. **Tool calls.** For each runtime, use the matching PermDock adapter (`permdock/ai-sdk`, `permdock/claude-agent`, `permdock/openai`, `permdock/eve`, `permdock/mcp`) with `subject`, `actor`, `delegation` and one permission per tool. Follow `permdock-wire`.
    -> [`references/stack.md`](references/stack.md)
    ✓ A tool the user has not delegated is denied, and a destructive tool returns `approval-required`.
 3. **Agent-facing surfaces.** A2A: generate the Agent Card and extended card with `permdock/a2a` and protect each skill. WebMCP: register only snapshot-allowed tools with `permdock/webmcp`. AG-UI: surface `approval-required` as the protocol's human-in-the-loop events. A2UI or MCP Apps: render only catalog components or `ui://` views, and send every action they trigger through the same PermDock decision. AP2, x402, UCP and ACP: treat mandates, payment payloads and checkout tokens as evidence attached to an approval, not as the approval. Web Bot Auth: enable `webBotAuth` on the HTTP adapter so a verified signer becomes the actor. Content: publish `robots-txt` rules and `aipref` Content-Usage statements for crawlers, and attach `c2pa` Content Credentials to media agents generate.
@@ -63,7 +63,7 @@ Optional installs, per surface (`npx skills add ScaleDockHQ/scaledock-skills --s
    ✓ An approval resumes only the exact call it was issued for, by a distinct approver.
 5. **Audit trail.** Instrument with `instrument` from `permdock/otel` so decisions nest under `execute_tool` spans; export decision events as OCSF when a SIEM needs them. If the EU AI Act applies, map the logging and human-oversight obligations in `eu-ai-act` to these events; with an AI risk program, map them to the `nist-ai-rmf` subcategories they evidence.
    ✓ For any tool call you can answer who asked, which agent acted, what was decided and who approved.
-6. **Test and audit.** Add scenario tests for delegation, denial and approval with `permdock/testing`, then run `audit-permissions` from `ScaleDockHQ/PermDock` (it reports OWASP ASI02 and ASI03 per adapter).
+6. **Test and audit.** Add scenario tests for delegation, denial and approval with `permdock/testing`, then run `permdock-audit` from `ScaleDockHQ/PermDock` (it reports OWASP ASI02 and ASI03 per adapter).
    ✓ Tests pass and the audit has no blocker.
 
 ## Verify before done

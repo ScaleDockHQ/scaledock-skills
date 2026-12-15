@@ -4,7 +4,7 @@ description: Build or review a ScaleDock HTTP API that follows HTTP Semantics (R
 license: MIT
 metadata:
   author: ScaleDockHQ
-  version: "1.2.1"
+  version: "1.2.2"
 ---
 
 # ScaleDock HTTP API
@@ -41,18 +41,18 @@ Optional companions: `openapi-arazzo` (multi-step workflows), `asyncapi` (event-
 
 ## Workflow
 
-1. **Set the inputs and read the docs.** Read `scaledock-repo-standard` `references/api.md`, the installed oRPC OpenAPI docs, and the PermDock `orpc` and `openapi` pages through the PermDock docs MCP (`https://permdock.dev/mcp`).
+1. **Set the inputs and read the docs.** Read `scaledock-repo-standard` `references/api.md`, the installed oRPC OpenAPI docs, and the PermDock `orpc` and `openapi` pages through the PermDock docs MCP (`https://permdock.com/docs/mcp`).
    ✓ You know which OpenAPI version the installed oRPC emits.
 2. **Contract and validation.** Define inputs and outputs with Valibot in `packages/contract`, following `standard-schema` for anything that consumes a schema generically.
    ✓ Every procedure has typed input and output, and invalid input is a 400 Problem Details object.
-3. **Permissions.** Define permissions and grants with `wire-permdock`, then guard each procedure with `protect`.
+3. **Permissions.** Define permissions and grants with `permdock-wire`, then guard each procedure with `protect`.
    -> [`references/stack.md`](references/stack.md) (adapter and CLI mapping)
    ✓ A call without a grant returns 403 Problem Details, and `permdock collect --check` passes.
 4. **Errors and limits.** Route every error through the Hono `onError` that builds Problem Details as `problem-details` describes. For limits, configure the `LimitStore` and emit the headers `ratelimit-headers` describes.
    ✓ Every error response is `application/problem+json`; a 429 carries `Retry-After`.
 5. **Document.** Generate the document, then run `permdock openapi emit` (in place, or `--format overlay` when the generator's output must stay untouched). Validate the result as `openapi` and `openapi-overlay` describe.
    ✓ The snapshot validates and `permdock openapi emit --check` exits 0.
-6. **Test and audit.** Add a policy matrix with `permdock/testing`, a contract test per error type, then run `audit-permissions` from `ScaleDockHQ/PermDock`.
+6. **Test and audit.** Add a policy matrix with `permdock/testing`, a contract test per error type, then run `permdock-audit` from `ScaleDockHQ/PermDock`.
    ✓ Tests pass and the audit has no blocker.
 7. **Optional companions.** When the inputs call for them: sign outgoing webhooks as `standard-webhooks` describes, sign service-to-service messages as `http-message-signatures` describes, set cookies as `http-cookies` describes, and review the API against `owasp-api-security` and the chosen `owasp-asvs` level.
    ✓ Each installed companion's Verify list passes.
