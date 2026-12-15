@@ -4,7 +4,7 @@ description: Create a new repo or bring an existing one up to the ScaleDock stan
 license: MIT
 metadata:
   author: ScaleDockHQ
-  version: "1.22.1"
+  version: "2.0.0"
 ---
 
 # Repo standard
@@ -115,12 +115,12 @@ The tag in brackets names the input that switches an item on; untagged items alw
 - [ ] [web] The `[web]` rows of the Shared web surfaces checklist in `audit.md` are `done` or `kept`: layout, shared chrome, URL state, lazy client code, images behind Services.
 - [ ] [docs, marketing] The `[docs]` and `[marketing]` rows are `done` or `kept`: "Get code", icon and integration maps, server SVG, highlighting, generated data, `.md` mirrors.
 - [ ] [api] Every procedure lives in `packages/contract` with `openapi()` meta, and the committed OpenAPI snapshot matches.
-- [ ] [api, mcp, cli] Errors are RFC 9457 Problem Details on every surface.
+- [ ] [api, mcp] Errors are RFC 9457 Problem Details on every surface.
 - [ ] [cli] A static manifest lists every command with its `effects`, and `--help` and `--version` load no command module.
-- [ ] [cli] `--json` prints the `cli-result-v1` envelope and `--help --json` prints `cli-commands-v1`, with both schemas shipped and tested.
-- [ ] [cli] Exit codes are `0`, `1`, `2`, `3`, `130` and `143`, and missing input exits `3`.
-- [ ] [cli] Agent mode is on for agents, and `rewrite`, `cloud:write` and `--force` need a `--confirm` token.
-- [ ] [cli] Every writing command goes through the `FilePlan`, and every secret flag has a `--<name>-stdin` form.
+- [ ] [cli] `--json` prints `cli-result-v2`: the result document on stdout, or one error document line on stderr and an empty stdout. `--help --json` prints `cli-commands-v2`. Both schemas are shipped and tested.
+- [ ] [cli] Exit codes are `0`, `1`, `2`, `130` and `143`. Missing input, a confirmation and a login exit `2` with `userActionRequired: true`, and nothing exits `3`.
+- [ ] [cli] Agent mode is on for agents, and `rewrite`, `cloud:write` and `--force` return `confirmation_required` until the run passes `--yes --effects-digest <digest>`.
+- [ ] [cli] Every writing command goes through the `FilePlan`, and secrets arrive only through `--<name>-stdin` flags or the environment.
 - [ ] [cli] Completion comes from the manifest, the docs-flags and side-effects drift test passes, and startup is within budget.
 - [ ] [cli, scaffolding] One catalogue with defaults drives the builder, `init` and help; every preset key is an `init` flag, with a parity and a round-trip test.
 - [ ] [cli, scaffolding] The builder, CLI, preset JSON and docs use the same names, and no option generates nothing.

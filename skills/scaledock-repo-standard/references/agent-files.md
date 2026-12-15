@@ -54,7 +54,7 @@ Further notes for every repo:
 
 - **Open-source repos never name customers or private adopters** in code, tests, docs, changesets or commit messages. Describe the shape ("an adopter with a bigint id") instead.
 - **Gaps in a sibling library.** When work in one repo hits a bug or missing feature in a library the org owns (better-supabase, PermDock), collect it into a prompt for that repo instead of working around it silently, and link the workaround to it.
-- **Vendor rules after a reinstall.** An installer can rewrite a rule's frontmatter. An argent reinstall writes `.claude/rules/argent.md` with `alwaysApply: true`, which Claude Code ignores, so the 17 KB rule loads every session; restore its `paths:` (Lienlink `native.md`). Diff `.claude/rules` and `.agents/rules` after any installer run.
+- **Vendor rules after a reinstall.** An installer can rewrite a rule's frontmatter. An argent reinstall writes `.claude/rules/argent.md` with `alwaysApply: true`, which Claude Code ignores, so the 17 KB rule loads every session; restore its `paths:`. Diff `.claude/rules` and `.agents/rules` after any installer run.
 
 ## Rules
 
@@ -65,34 +65,34 @@ Further notes for every repo:
 - `.cursor/rules` is a symlink to `.agents/rules`, and `.claude/rules/<name>.md` symlinks each file.
 - Always-on rules: `architecture`, `writing` and `git-workflow` (the agent workflow from [`git-workflow.md`](git-workflow.md)). Everything else is path-scoped.
   - Once the `architecture` rule passes about 10 KB, path-scope it to the source files (`**/*.ts`, `**/*.tsx`) and keep the AGENTS.md invariants as the always-on summary. Every always-on byte loads in every session, including docs-only and SQL-only work.
-- A repo with a CLI ships a `cli` topic rule with `globs` on the CLI source and tests folders. It holds the layout, the contract (exit codes, envelope, problem codes, effects, `FilePlan`, agent mode, secrets, completion), the flag vocabulary, the renames table and the CLI tests from [`cli.md`](cli.md). The naming rule repeats the flag vocabulary.
+- A repo with a CLI ships a `cli` topic rule with `globs` on the CLI source and tests folders. It holds the layout, the contract (exit codes, the result and error documents, reasons, effects, `FilePlan`, agent mode, confirmation, secrets, completion), the flag vocabulary, how a rename is recorded, and the CLI tests from [`cli.md`](cli.md). The naming rule repeats the flag vocabulary.
 
 ## "When you change X, also update Y"
 
 At least these rows:
 
-| Change                   | Also update                                                                                                                                                                                          |
-| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Domain table             | schema, migration, RLS, pgTAP, audit trigger, generated types, domain schema, permissions                                                                                                            |
-| Env key                  | t3-env, all three Vercel environments, `turbo.json`, `.env.example`                                                                                                                                  |
-| Permission               | its feature (table, RLS, API, MCP, UI)                                                                                                                                                               |
-| Contract procedure       | `openapi()` meta, router bind, OpenAPI snapshot, MCP opt-in                                                                                                                                          |
-| MCP tool                 | contract `mcp.ts`, permission, MCP tests, docs MCP page                                                                                                                                              |
-| CLI command or flag      | the manifest entry and its `effects`, the docs page and its Side effects table, the help snapshot, completion, a `core/renames.ts` row and codemod entry when a released name changes, the changeset |
-| OAuth client or redirect | `config.toml`, the hosted project, `env:local`                                                                                                                                                       |
-| i18n copy                | every `.po` catalog                                                                                                                                                                                  |
-| Route                    | `lib/navigation.ts`, docs page, axe coverage                                                                                                                                                         |
-| UI primitive             | `DESIGN.md`                                                                                                                                                                                          |
-| Entity or integration    | the icon map, `lib/integrations.ts`, its docs page, the completeness tests                                                                                                                           |
-| Package version          | `server.json`                                                                                                                                                                                        |
-| Dependency bump          | catalog, `docs/agents/pnpm-catalog.md` (pins), a note on the absorbed API changes, an ADR if a one-library line changes                                                                              |
-| `typescript` bump        | `oxlint-tsgolint` in the same commit, and the pending TypeScript upgrade checklist removed from AGENTS.md                                                                                            |
-| Lint rule turned on      | the comment and count beside each remaining `off` line, the ADR or deviation that lists lint backlogs                                                                                                |
-| Next.js bump             | run `next dev` once and commit the refreshed managed AGENTS.md block                                                                                                                                 |
-| User-visible change      | a changeset                                                                                                                                                                                          |
-| File move                | Knip entries, the `docs:drift` paths                                                                                                                                                                 |
-| Rename                   | the docs Naming page, the `docs:drift` naming test, the changeset's old-to-new table                                                                                                                 |
-| Perf-sensitive change    | the bundle, type and CLI-startup baselines, with before and after numbers in the commit                                                                                                              |
+| Change                   | Also update                                                                                                                                                                                                |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Domain table             | schema, migration, RLS, pgTAP, audit trigger, generated types, domain schema, permissions                                                                                                                  |
+| Env key                  | t3-env, all three Vercel environments, `turbo.json`, `.env.example`                                                                                                                                        |
+| Permission               | its feature (table, RLS, API, MCP, UI)                                                                                                                                                                     |
+| Contract procedure       | `openapi()` meta, router bind, OpenAPI snapshot, MCP opt-in                                                                                                                                                |
+| MCP tool                 | contract `mcp.ts`, permission, MCP tests, docs MCP page                                                                                                                                                    |
+| CLI command or flag      | the manifest entry and its `effects`, the docs page and its Side effects table, the help snapshot, completion, the old-to-new table in the changeset and the docs naming page when a released name changes |
+| OAuth client or redirect | `config.toml`, the hosted project, `env:local`                                                                                                                                                             |
+| i18n copy                | every `.po` catalog                                                                                                                                                                                        |
+| Route                    | `lib/navigation.ts`, docs page, axe coverage                                                                                                                                                               |
+| UI primitive             | `DESIGN.md`                                                                                                                                                                                                |
+| Entity or integration    | the icon map, `lib/integrations.ts`, its docs page, the completeness tests                                                                                                                                 |
+| Package version          | `server.json`                                                                                                                                                                                              |
+| Dependency bump          | catalog, `docs/agents/pnpm-catalog.md` (pins), a note on the absorbed API changes, an ADR if a one-library line changes                                                                                    |
+| `typescript` bump        | `oxlint-tsgolint` in the same commit, and the pending TypeScript upgrade checklist removed from AGENTS.md                                                                                                  |
+| Lint rule turned on      | the comment and count beside each remaining `off` line, the ADR or deviation that lists lint backlogs                                                                                                      |
+| Next.js bump             | run `next dev` once and commit the refreshed managed AGENTS.md block                                                                                                                                       |
+| User-visible change      | a changeset                                                                                                                                                                                                |
+| File move                | Knip entries, the `docs:drift` paths                                                                                                                                                                       |
+| Rename                   | the docs Naming page, the `docs:drift` naming test, the changeset's old-to-new table                                                                                                                       |
+| Perf-sensitive change    | the bundle, type and CLI-startup baselines, with before and after numbers in the commit                                                                                                                    |
 
 With Expo, add these rows and extend the matching rows above:
 

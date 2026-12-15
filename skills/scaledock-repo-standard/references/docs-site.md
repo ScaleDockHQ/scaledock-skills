@@ -23,9 +23,10 @@ Applies to product repos with the `docs` surface and to every library repo. Docs
 - **Required pages:**
   - Every public API.
   - Every CLI command, with a `## Side effects` table that lists the manifest's `effects` (`None` when empty). A command's JSON is described as "With `--json`, `data` is …", never "`--json` prints …".
-  - A CLI index page with every global flag, the exit codes, the `cli-result-v1` envelope and the effects vocabulary.
-  - A CLI agent-mode page: detection, what changes, exit `3`, and consent tokens.
-  - A naming page whose CLI table of renamed flags and moved commands comes from `core/renames.ts`.
+  - A CLI index page with every global flag, the exit codes, the `cli-result-v2` result and error documents and the effects vocabulary.
+  - A CLI agent-mode page: detection, what changes, the `action_required` error document, and confirmation with `--yes --effects-digest <digest>`.
+  - A CLI errors page with one heading per `reason`, because the error document's `type` links to it.
+  - A naming page that keeps the history of renamed flags and moved commands.
   - "Connecting tools": MCP install links and OAuth consent, OpenAPI with Scalar auth, and CLI `login`.
 - **SEO:** OG images, `sitemap.ts` and `robots.ts`.
 - **Content rules:**

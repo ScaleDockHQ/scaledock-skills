@@ -1,8 +1,8 @@
 # CLI
 
-CLI kinds, stack, layout, the shared contract (exit codes, result envelope, agent mode, consent, file writes, flags), performance, build, product CLI auth, scaffolding and pitfalls. Pick the kind from the inputs.
+CLI kinds, stack, layout, the shared contract (exit codes, result and error documents, reasons, agent mode, confirmation, file writes, flags), performance, build, product CLI auth, scaffolding and pitfalls. Pick the kind from the inputs.
 
-Applies when CLI kind is not `none`: `product` in product repos, `library` in library repos, `tooling` in any repo. A `tooling` CLI keeps the exit codes, stdout rule and strict parser, and skips the envelope schemas, agent mode, consent and completion.
+Applies when CLI kind is not `none`: `product` in product repos, `library` in library repos, `tooling` in any repo. A `tooling` CLI keeps the exit codes, stdout rule and strict parser, and skips the JSON documents and their schemas, agent mode, confirmation and completion.
 
 | Kind      | Location                                              | Published                                                 | Talks to                             |
 | --------- | ----------------------------------------------------- | --------------------------------------------------------- | ------------------------------------ |
@@ -12,7 +12,7 @@ Applies when CLI kind is not `none`: `product` in product repos, `library` in li
 
 ## One contract for every ScaleDock CLI
 
-better-supabase and PermDock share the contract below, and agents run both in the same repositories. A change to it lands in this standard and in both CLIs together. Problem codes, effect names, flag words and the envelope schema stay identical across them, so an agent learns one contract.
+better-supabase and PermDock share the contract below, and agents run both in the same repositories. This is contract 3 (better-supabase ADR 0290, PermDock decisions 0068 and 0111). A change to it lands in this standard and in both CLIs together. Exit codes, reasons, the `cli-result-v2` documents and the confirmation flags stay identical across them, so an agent learns one contract. A repo still on contract 2 (`cli-result-v1`, exit `3`, `--confirm`) moves with the table in [Moving from contract 2](#moving-from-contract-2).
 
 ## Stack (latest of each)
 
@@ -30,11 +30,11 @@ better-supabase and PermDock share the contract below, and agents run both in th
 ```
 src/bin.ts              #!/usr/bin/env node; calls run(process.argv.slice(2)) and sets process.exitCode
 src/cli/core/           the contract: run, command, manifest, help, output, errors, io, agent,
-                        consent, completion, files, http, credentials, renames
+                        consent, completion, files, http, credentials
 src/cli/project/        discovery: config file, package manager, framework
 src/cli/commands/*.ts   one module per group; each leaf comes from defineLeaf
 src/cli/shared/         pure helpers (text, compare)
-schemas/                cli-result-v1.json, cli-commands-v1.json
+schemas/                cli-result-v2.json, cli-commands-v2.json
 bin/{{bin}}.js          checked-in shim: import "../dist/bin.js"
 ```
 
@@ -49,77 +49,121 @@ bin/{{bin}}.js          checked-in shim: import "../dist/bin.js"
 
 ## Exit codes
 
-| Code  | Meaning                                                       |
-| ----- | ------------------------------------------------------------- |
-| `0`   | Success; for `--check`, no drift                              |
-| `1`   | Failure or drift; a database or service that did not answer   |
-| `2`   | The command line is wrong: unknown command or flag, bad value |
-| `3`   | Action required: missing input, a login or consent            |
-| `130` | SIGINT, or a cancelled prompt                                 |
-| `143` | SIGTERM                                                       |
+| Code  | Meaning                                                                                                                                                        |
+| ----- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `0`   | Success; for `--check`, no drift                                                                                                                               |
+| `1`   | The run failed, or reports findings or drift; a database or service did not answer                                                                             |
+| `2`   | The command line, config or environment needs a change, or a person has to act first: give an input, confirm or log in (`userActionRequired` tells them apart) |
+| `130` | SIGINT, or a cancelled prompt                                                                                                                                  |
+| `143` | SIGTERM                                                                                                                                                        |
 
-Commands throw a typed `CliError` with a kind (`usage`, `failed`, `unavailable`, `action`, `cancelled`) that maps to the code. Command code never calls `process.exit`. Warnings never change the code unless `--fail-on warning` is passed.
+There is no exit `3`. A missing input is fixed by changing the command, which is what `2` already means, and `userActionRequired` in the error document says that a person has to act.
+
+Commands throw a typed `CliError` whose `reason` has one fixed exit code. Command code never calls `process.exit`. Warnings never change the code unless `--fail-on warning` is passed.
 
 ## Output
 
-- **stdout carries data only.** Progress, warnings, logs and prompts go to stderr.
-- **`--json`** prints one `cli-result-v1` envelope, on success and on failure:
+- **stdout carries the answer only.** Progress, warnings, logs, prompts and errors go to stderr.
+- **`--json`** prints one of two `cli-result-v2` documents. An agent parses stdout when it is not empty (exit `0`, or exit `1` with a report), and the last stderr line otherwise.
+- **The result document** goes to stdout when a run succeeds, or reports findings or drift and exits `1`:
 
   ```json
   {
-    "$schema": "https://{{app}}.com/schemas/cli-result-v1.json",
+    "$schema": "https://{{app}}.com/schemas/cli-result-v2.json",
     "status": "success",
     "data": {},
-    "next": [{ "command": "{{bin}} doctor", "when": "to check the wiring" }]
+    "warnings": ["one line per problem that did not stop the run"],
+    "next": [
+      {
+        "command": "{{bin}} doctor",
+        "argv": ["{{bin}}", "doctor"],
+        "when": "to check the wiring"
+      }
+    ]
   }
   ```
 
-  - `status` is `success`, `error` or `action_required` (exit `3`).
-  - `error` is RFC 9457 Problem Details with `type`, `title`, `detail`, `command`, a snake_case `code` and `exitCode`.
-  - `next` lists complete command lines, each with the condition under which to run it.
+  - `status` is `success` for exit `0` and `error` for a report that exits `1`. The report stays in `data`, and no error document is written.
+  - `data`, `warnings` and `next` are left out when empty.
   - Commands return `data` themselves; a command that returns only text does not get `{ "message": … }` as its data.
 
-- **`--help --json`** prints `cli-commands-v1`: every command, flag, positional, example, effect and docs page.
-- **`--format text|json|github|sarif`.** `github` prints workflow annotations and `sarif` a SARIF 2.1.0 log. Both work only on commands that declare `findings`; anything else exits `2` with `invalid_value`. `--json` with another `--format` is a usage error.
-- **Schemas.** Both JSON Schemas ship in `schemas/` in the package. `tests/cli/cli-schemas.test.ts` validates real output against them, and a change to either shape changes the schema in the same commit. Fields are only added within `v1`.
+- **The error document** is one line on stderr when a run fails, and stdout stays empty:
+
+  ```json
+  {
+    "$schema": "https://{{app}}.com/schemas/cli-result-v2.json",
+    "status": "error",
+    "reason": "unknown_command",
+    "message": "Unknown command \"docter\". Did you mean \"doctor\"?",
+    "type": "https://{{app}}.com/docs/cli/errors#unknown_command",
+    "next": [],
+    "data": { "suggestion": "doctor" },
+    "userActionRequired": false,
+    "retryable": false
+  }
+  ```
+
+  - All nine fields are always present.
+  - `status` is `action_required`, and `userActionRequired` is `true`, for `input_required`, `confirmation_required` and `auth_required`. Otherwise `status` is `error`.
+  - `retryable` is `true` for `database_unreachable`, `network_error` and `request_failed`, where the same command can work later.
+  - `type` links to the reason's heading on the CLI errors page.
+  - `data` holds the details under shared names: `suggestion`, `flag`, `issues` (one line per problem), `missing`, `choices`, `digest` and `effects`.
+
+- **`next`** lists complete command lines. Each step has `command`, the same line split into `argv` so a caller needs no shell, and `when`, the condition under which to run it.
+- **`--help --json`** prints `cli-commands-v2`: `name`, `version`, the global `options`, every command with its arguments, options, examples, effects and docs page, and `result`, the URL of the `cli-result-v2` schema. An option that takes a secret has `secret: true`.
+- **`--format text|github|sarif`.** `github` prints workflow annotations and `sarif` a SARIF 2.1.0 log. Both work only on commands that report findings; anywhere else they exit `2`.
+- **Schemas.** Both JSON Schemas ship in `schemas/` in the package. `tests/cli/cli-schemas.test.ts` validates real output against them, and a change to either shape changes the schema in the same commit. Fields are only added within `v2`.
 - **Deterministic output.** Sort with one shared code-point comparator (`byCodeUnit`, or `byKey` for objects), never `localeCompare`, so output does not change with the machine's locale.
 
-## Problem codes
+## Reasons
 
-Codes are snake_case and stable. These are shared across ScaleDock CLIs, with the same meaning in each:
+A `reason` is snake_case, stable and from the fixed list in the schema. These have the same meaning and exit code in both CLIs:
 
-| Code               | When                                                               |
-| ------------------ | ------------------------------------------------------------------ |
-| `usage_error`      | Any other usage or configuration error                             |
-| `unknown_command`  | No such command; carries the nearest match                         |
-| `unknown_flag`     | No such flag on this command; carries the nearest match            |
-| `invalid_value`    | A value outside the flag's set, or a bad path or id                |
-| `command_moved`    | A released command that moved; carries `replacement`               |
-| `flag_renamed`     | A released flag that was renamed; carries `flag` and `replacement` |
-| `missing_input`    | A value the run needs and cannot prompt for (exit `3`)             |
-| `consent_required` | Agent mode needs the person's go-ahead (exit `3`)                  |
-| `auth_required`    | A `401` or `403`, or no stored login (exit `3`, `login` in `next`) |
-| `network_error`    | A request that did not complete                                    |
+| Reason                  | Exit  | When                                                                                   |
+| ----------------------- | ----- | -------------------------------------------------------------------------------------- |
+| `usage`                 | `2`   | The command line is wrong in a way no other reason names, such as a bare group         |
+| `unknown_command`       | `2`   | No such command; names the nearest match                                               |
+| `unknown_flag`          | `2`   | No such flag on this command; names the nearest match                                  |
+| `invalid_value`         | `2`   | A value outside the flag's set, or a bad path or id                                    |
+| `flag_renamed`          | `2`   | A removed or renamed flag; `data.suggestion` holds what to pass instead                |
+| `missing_value`         | `2`   | A flag that reads a value got none, such as a `--<name>-stdin` flag with empty stdin   |
+| `config_not_found`      | `2`   | `--config` points at a file that does not exist                                        |
+| `config_invalid`        | `2`   | The config failed to load, or has a key or value the CLI does not accept               |
+| `auth_required`         | `2`   | A `401` or `403`, or no stored login                                                   |
+| `input_required`        | `2`   | A value the run needs and cannot prompt for                                            |
+| `confirmation_required` | `2`   | Agent mode needs the person's go-ahead                                                 |
+| `invalid_input`         | `1`   | A file the command reads exists but holds the wrong thing                              |
+| `dependency_missing`    | `1`   | An optional package the command needs is not installed                                 |
+| `database_unreachable`  | `1`   | The database did not answer                                                            |
+| `network_error`         | `1`   | A request that got no response                                                         |
+| `request_failed`        | `1`   | A response with an error status                                                        |
+| `check_failed`          | `1`   | `--check` found drift                                                                  |
+| `file_conflict`         | `1`   | A file the CLI will not overwrite: written by hand, or with uncommitted changes        |
+| `failed`                | `1`   | The command ran and failed in a way no other reason names, such as a write that failed |
+| `internal`              | `1`   | An error the CLI did not expect                                                        |
+| `cancelled`             | `130` | The person cancelled a prompt or pressed Ctrl-C                                        |
 
-A CLI adds its own codes beside these (`missing_config`, `dirty_worktree`, `check_failed`), and never reuses one of the shared codes for another meaning.
+better-supabase has ten more: `command_moved`, `outside_root`, `env_invalid`, `not_found`, `findings`, `integrity_failed`, `generator_failed` and three for the Supabase CLI. Use a reason that exists before adding one, and never give an existing name another meaning or exit code.
 
 ## Missing input
 
 Prompts run only when stdin and stdout are TTYs, `CI` is unset, agent mode is off, and neither `--json` nor `--yes` is passed. Every prompt has a flag that answers it.
 
-When the run cannot prompt and lacks a value, it returns `action_required` with `missing` (the flags), `choices` (the values they take, the suggested one first) and `next` (the command line to run again), and exits `3`. Exit `2` stays for a command line that is wrong. A bare group prints its subcommands on stderr and exits `2`, or under `--json` returns `missing_input` with the subcommands as `choices`.
+When the run cannot prompt and lacks a value, it exits `2` with `input_required`. `data.missing` names the flags or `<positionals>`, `data.choices` the values each one takes, the suggested one first, and `next` the command line to run again with the answer filled in and `--yes`.
+
+A bare group prints its subcommands on stderr and exits `2`. Under `--json` it returns `usage` with the subcommands in `data.choices["<command>"]`.
 
 ## Agent mode
 
 - **On** with `--agent yes`, `{{APP}}_AGENT=1`, or `--agent auto` (the default) when `detectAgent` finds an agent's variable in the env `run()` was given. `CURSOR_TRACE_ID` counts only when stdout is not a TTY, because a person's Cursor terminal sets it too.
-- **What changes.** JSON is the default output, prompts are off, spinners are off, and missing input returns `action_required`.
-- **Help stays text** unless `--json` or `--format json` is given. A leaf with `shellOutput` (completion scripts) also stays text.
-- **Opt out** with `--no-json`, `--format text` or `--agent no`.
+- **What changes.** JSON is the default output, prompts are off, spinners are off, and a missing input, a confirmation or a login returns an `action_required` error document.
+- **Help stays text** unless `--json` is given. A leaf with `shellOutput` (completion scripts) also stays text.
+- **Opt out** with `--no-json` for text output, or `--agent no` for the whole mode.
 - **`--agent` is a reserved global.** No command may take `--agent` as its own flag. PermDock had to rename `init --agent` to `--integration` and `skills install --agent` to `--client`.
 
-## Effects and consent
+## Effects and confirmation
 
-Each leaf lists every effect it may have:
+Each leaf lists every effect it may have. These are PermDock's names; better-supabase describes the same idea as objects, such as `{ "kind": "database", "access": "read" }`, so the effects in `cli-commands-v2` are each CLI's own:
 
 | Effect           | Meaning                                                 |
 | ---------------- | ------------------------------------------------------- |
@@ -132,8 +176,41 @@ Each leaf lists every effect it may have:
 | `install`        | Runs a package manager                                  |
 
 - `--help` prints a leaf's effects on a `Side effects` line, and every command's docs page has a `## Side effects` table with the same list (`None` when empty).
-- **Consent.** In agent mode, a run with `rewrite`, with `cloud:write`, or with `--force` on a `files` command exits `3` with `consent_required`, the reasons and a token. After the person agrees, the agent runs the command in `next`, which adds `--confirm <token>`. `--yes` never stands in, because an agent adds it to everything. `--dry-run` and `--check` write nothing and need no consent.
-- **The token** is the first 12 lowercase hex characters of a SHA-256 over the cwd plus the replay argv (`--confirm` dropped, secret flags in their stdin form, `--cwd` and `--config` kept). Hex matters: a base64url token that starts with `-` parses as a flag, which happened in about 1 run in 64.
+- **Confirmation.** In agent mode, a run with `rewrite`, with `cloud:write`, or with `--force` over files the CLI did not write exits `2` with `confirmation_required`. better-supabase also asks before it writes to a database on another machine, resets a database or destroys a stack. `--dry-run` and `--check` write nothing and need no confirmation.
+
+  ```json
+  {
+    "$schema": "https://{{app}}.com/schemas/cli-result-v2.json",
+    "status": "action_required",
+    "reason": "confirmation_required",
+    "message": "init --force overwrites files {{bin}} did not write. Ask the user first, then run again with --yes --effects-digest 7f21dd17503845de.",
+    "type": "https://{{app}}.com/docs/cli/errors#confirmation_required",
+    "next": [
+      {
+        "command": "{{bin}} init --force --yes --effects-digest 7f21dd17503845de",
+        "argv": [
+          "{{bin}}",
+          "init",
+          "--force",
+          "--yes",
+          "--effects-digest",
+          "7f21dd17503845de"
+        ],
+        "when": "after the user agrees"
+      }
+    ],
+    "data": {
+      "digest": "7f21dd17503845de",
+      "effects": ["init --force overwrites files {{bin}} did not write"]
+    },
+    "userActionRequired": true,
+    "retryable": false
+  }
+  ```
+
+- **The agent shows the person `data.effects`**, and after they agree runs the command in `next`. `--yes` alone never confirms, because an agent adds it to everything, and neither does the digest without `--yes`.
+- **The digest** is the first 16 lowercase hex characters of a SHA-256 over the effects and the command line, without `--effects-digest` and the flags that only change how the run talks (`--yes`, `--json`, `--agent`, `--color`, `--debug`). It confirms that one command line, and a digest for another one returns `confirmation_required` again. A CLI may bind more, as PermDock does with the working directory. Only the CLI that issued a digest reads it.
+- **Hex matters.** A base64url value that starts with `-` parses as a flag, which happened in about 1 run in 64.
 - **The `next` command shell-quotes** each argument that is not plain (`'it'\''s'`), so an agent can paste it.
 
 ## File writes
@@ -145,7 +222,7 @@ Every writing command goes through the one `FilePlan` in `core/files.ts`:
 - **`--check`** writes nothing and exits `1` (`check_failed`) when a file would change. It prints each stale file's name and a unified diff from disk to the generated text, cut to the first 40 lines, so the CI log shows the change.
 - **`--force`** only overwrites files the CLI would otherwise keep. It never skips a safety check.
 - **All or nothing.** Each file is staged beside its target, a failed stage removes the others before anything is replaced, and the run reports one `Created`, `Updated` or `Skipped` line per file.
-- **A `rewrite`** refuses files with uncommitted changes in a git work tree (`dirty_worktree`, with a `--dry-run` and a `--force` command in `next`), so `git diff` shows only the rewrite.
+- **A `rewrite`** refuses files with uncommitted changes in a git work tree (`file_conflict`, with the files in `data.files` and a `--dry-run` and a `--force` command in `next`), so `git diff` shows only the rewrite.
 
 ## Flag vocabulary
 
@@ -157,8 +234,8 @@ One meaning per word. A new flag reuses one of these before it adds a word.
 - `--force` only overwrites.
 - `--fail-on <severity>` sets the threshold that fails a run.
 - `--check` and `--dry-run` come from the `FilePlan`.
-- `--db-url` names the database.
-- **Global flags**, accepted anywhere before `--`: `--cwd`, `--config`, `--json`, `--format`, `--yes` (`-y`), `--confirm`, `--agent`, `--debug`, `--color` and `--no-color`, `--help` (`-h`), `--version` (`-v`).
+- `--db-url-stdin` reads the connection string of the database from stdin.
+- **Global flags**, accepted anywhere before `--`: `--cwd`, `--config`, `--json`, `--yes` (`-y`), `--effects-digest`, `--agent`, `--debug`, `--color` and `--no-color`, and `--help`.
 
 Flags are kebab-case. A boolean flag with a default of `true` documents its `--no-<name>` form.
 
@@ -166,17 +243,13 @@ Flags are kebab-case. A boolean flag with a default of `true` documents its `--n
 
 - **Strict.** An unknown command, an unknown flag or an undeclared positional exits `2` with the nearest match within a small edit distance. A flag with a fixed set rejects any other value with the list it accepts.
 - **`--`** ends option parsing; the rest passes through to the leaf untouched.
-- **Renames.** One table, `core/renames.ts`, lists every renamed flag and moved command. It feeds:
-  - the `flag_renamed` and `command_moved` hints;
-  - the codemod that rewrites CLI calls in `package.json` scripts and workflow files;
-  - the CLI table on the docs naming page, which `docs:drift` checks against it.
-- **Only released names** get rename rows and codemod entries. Renaming a flag that never shipped is free; drop its changeset row too.
+- **Renames keep no alias.** The old spelling exits `2`: better-supabase answers `flag_renamed` with the replacement in `data.suggestion`, and PermDock answers `unknown_flag` or `unknown_command`. Record the rename in the changeset's old-to-new table and on the docs naming page. Renaming a flag that never shipped is free; drop its changeset row too.
 
 ## Secrets
 
-- Secrets are never plain arguments in docs or `next`. Every secret flag has a `--<name>-stdin` form and an env fallback (`--db-url-stdin`, `DATABASE_URL`). An empty env value counts as unset.
-- `next` and the consent token always use the stdin form, so neither depends on or prints the secret.
-- Every secret the run reads is registered, and stdout, stderr and errors redact it when it is 4 or more characters long. Passwords in URLs are masked too.
+- No flag takes a secret as its value. A secret arrives through a `--<name>-stdin` flag (`--db-url-stdin`) or the environment (`DATABASE_URL`). An empty env value counts as unset.
+- `next` and the digest therefore never contain the secret.
+- Every secret the run reads is registered, and stdout, stderr and errors redact it. Passwords in URLs are masked too.
 
 ## `--debug`
 
@@ -220,7 +293,7 @@ OAuth 2.1 against Supabase. See [`auth.md`](auth.md) for the pre-registered CLI 
   - It is validated with Valibot on every read and refreshed through the `refresh_token` grant before it expires.
   - `logout` deletes it. `whoami` calls the API's `me` procedure.
 - **Non-interactive use** reads an access token from `{{APP}}_TOKEN` or `login --token-stdin`. Long-lived API keys are not part of the standard.
-- **Agents** get `auth_required` (exit `3`, `{{bin}} login` in `next`) instead of a browser flow.
+- **Agents** get `auth_required` (exit `2`, `userActionRequired: true`, `{{bin}} login` in `next`) instead of a browser flow.
 - **API URL**, in order of precedence: `--api-url`, then `{{APP}}_API_URL`, then the config file, then production.
 - The CLI never holds `sb_secret_`, never reads tables directly, and never logs tokens.
 
@@ -253,7 +326,7 @@ Applies when a product or library has an `init` command and a generated config, 
 - **`init` and `preset` follow the contract like every other command.**
   - An unknown id or code throws `CliError` with `invalid_value`, not text with exit `2`.
   - The JSON report goes in `data`: `{ preset, written, kept, dryRun, install, shadcn, docs }`.
-  - The install, UI and `doctor` commands go in the envelope's `next`, not in prose.
+  - The install, UI and `doctor` commands go in the result document's `next`, not in prose.
   - Writes go through the `FilePlan`.
   - Commands written before a contract change are the ones that drift. When the contract changes, audit every command, not only the ones being edited.
 - **Generated code is type-checked.**
@@ -264,15 +337,33 @@ Applies when a product or library has an `init` command and a generated config, 
 
 ## Pitfalls
 
-- **Documents versus the envelope.** Moving `--json` to the envelope breaks anyone who redirected `--json` into a file. PermDock's own integration tests hit it with `permdock supabase inspect --json > manifest.json`.
+- **Documents versus the result document.** Moving `--json` to the result document breaks anyone who redirected `--json` into a file. PermDock's own integration tests hit it with `permdock supabase inspect --json > manifest.json`.
   - A command whose output consumers store as a document writes it with `--out`.
   - Docs say "With `--json`, `data` is …", never "`--json` prints …".
   - Before changing a shape, grep integration tests, examples and docs for `--json` consumers.
 - **Follow-up parity review.** After a CLI overhaul, review every surface that exposes the same choices: web builder, CLI, config, docs and skills. In PermDock that review found more drift than the overhaul itself.
 - **Coverage.** Unreachable defensive branches make high CLI coverage expensive. The patterns that avoid them are in [`tests.md`](tests.md).
 
+## Moving from contract 2
+
+Every row is a breaking change, so it ships with a changeset that repeats the table. Grep scripts, workflows, skills and docs for the left column.
+
+| Contract 2                                         | Contract 3                                                                |
+| -------------------------------------------------- | ------------------------------------------------------------------------- |
+| `cli-result-v1`, one envelope on stdout            | `cli-result-v2`: the result on stdout, a failure as one line on stderr    |
+| `error` (`title`, `detail`, `code`, `exitCode`)    | `reason`, `message`, `type`, `data`, `userActionRequired` and `retryable` |
+| `missing` and `choices` beside the error           | `data.missing` and `data.choices`                                         |
+| `next` steps with `command` and `when`             | `next` steps with `command`, `argv` and `when`                            |
+| Exit `3`                                           | Exit `2` with `userActionRequired: true`                                  |
+| `--confirm <token>`                                | `--yes --effects-digest <digest>`                                         |
+| `cli-commands-v1`                                  | `cli-commands-v2`, with `result` and `secret`                             |
+| `usage_error`, `missing_input`, `consent_required` | `usage`, `input_required`, `confirmation_required`                        |
+| `missing_config`, `dirty_worktree`                 | `config_not_found`, `file_conflict`                                       |
+
+The v1 schemas are deleted in the same release; the package ships one current version of each.
+
 ## Tests and docs
 
 - The CLI tests (in-process `run()`, help snapshots, schema validation, the bin smoke test, startup imports, the docs drift test, coverage) are in [`tests.md`](tests.md).
-- The CLI pages (index, agent mode, a page per command with its `## Side effects` table, naming) are in [`docs-site.md`](docs-site.md).
+- The CLI pages (index, agent mode, errors, a page per command with its `## Side effects` table, naming) are in [`docs-site.md`](docs-site.md).
 - The `cli` topic rule and the "CLI command or flag" row are in [`agent-files.md`](agent-files.md).
