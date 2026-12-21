@@ -3,8 +3,8 @@ catalog:
   "@commitlint/config-conventional": 21.3.0
   "@commitlint/types": 21.3.0
   # 2.1.15 has no provenance (fails trustPolicy); 2.1.16 is under minimumReleaseAge.
-  lefthook: 2.3.1
-  oxfmt: 0.81.0
+  lefthook: 2.3.2
+  oxfmt: 0.82.0
 catalogMode: strict
 nodeLinker: isolated
 saveExact: true
